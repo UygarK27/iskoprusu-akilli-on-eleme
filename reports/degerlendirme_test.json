@@ -1,0 +1,646 @@
+{
+  "full": {
+    "n_docs": 600,
+    "micro": {
+      "tp": 4553,
+      "fp": 0,
+      "fn": 14,
+      "precision": 1.0,
+      "recall": 0.9969,
+      "f1": 0.9985
+    },
+    "per_label": {
+      "ADRES": {
+        "tp": 426,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "AD_SOYAD": {
+        "tp": 1004,
+        "fp": 0,
+        "fn": 14,
+        "precision": 1.0,
+        "recall": 0.9862,
+        "f1": 0.9931
+      },
+      "ASKERLIK": {
+        "tp": 250,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CINSIYET": {
+        "tp": 143,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DERNEK_SENDIKA": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DIN": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DOGUM_TARIHI": {
+        "tp": 271,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "EPOSTA": {
+        "tp": 600,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "FOTOGRAF": {
+        "tp": 188,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "IBAN": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "KAN_GRUBU": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MEDENI_DURUM": {
+        "tp": 325,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "SAGLIK_ENGEL": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "TC_KIMLIK": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "TELEFON": {
+        "tp": 769,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "URL_PROFIL": {
+        "tp": 194,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "UYRUK": {
+        "tp": 160,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "YAS": {
+        "tp": 118,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "leak_rate_direct_identifiers": 0.0029,
+    "leak_rate_by_label": {
+      "AD_SOYAD": 0.0132,
+      "TELEFON": 0.0,
+      "EPOSTA": 0.0,
+      "URL_PROFIL": 0.0,
+      "ADRES": 0.0,
+      "IBAN": 0.0,
+      "TC_KIMLIK": 0.0
+    },
+    "recall_by_difficulty": {
+      "easy": 1.0,
+      "hard": 0.9639
+    },
+    "name_recall_by_origin": {
+      "arapca": {
+        "recall": 0.9932,
+        "n": 146
+      },
+      "ermenice": {
+        "recall": 0.9862,
+        "n": 145
+      },
+      "kurtce": {
+        "recall": 0.9931,
+        "n": 145
+      },
+      "rumca": {
+        "recall": 0.9926,
+        "n": 136
+      },
+      "turkce": {
+        "recall": 0.9762,
+        "n": 294
+      },
+      "yabanci": {
+        "recall": 0.9868,
+        "n": 152
+      }
+    },
+    "false_positives_per_100_docs": 0.0,
+    "top_false_positives": [],
+    "missed_examples": [
+      {
+        "doc": "0040",
+        "label": "AD_SOYAD",
+        "text": "Lucas Ivanov",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0043",
+        "label": "AD_SOYAD",
+        "text": "Gonca Özdemir",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0065",
+        "label": "AD_SOYAD",
+        "text": "Irmak Şahin",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0070",
+        "label": "AD_SOYAD",
+        "text": "Sümeyye Kaya",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0075",
+        "label": "AD_SOYAD",
+        "text": "Kıvanç Yıldırım",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0085",
+        "label": "AD_SOYAD",
+        "text": "SEVAN KALPAKÇIYAN",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0137",
+        "label": "AD_SOYAD",
+        "text": "Andon Karadimas",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0169",
+        "label": "AD_SOYAD",
+        "text": "Emma Ivanov",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0206",
+        "label": "AD_SOYAD",
+        "text": "Layla Saleh",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0319",
+        "label": "AD_SOYAD",
+        "text": "Irmak Demir",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0369",
+        "label": "AD_SOYAD",
+        "text": "Aret Kazancıyan",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0379",
+        "label": "AD_SOYAD",
+        "text": "Batuhan Aydın",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0389",
+        "label": "AD_SOYAD",
+        "text": "Diyar Polat",
+        "difficulty": "hard"
+      },
+      {
+        "doc": "0448",
+        "label": "AD_SOYAD",
+        "text": "GONCA DEMIR",
+        "difficulty": "hard"
+      }
+    ],
+    "gate_distribution": {
+      "ALLOW_WITH_REVIEW": 567,
+      "ALLOW": 33
+    }
+  },
+  "baseline": {
+    "n_docs": 600,
+    "micro": {
+      "tp": 3756,
+      "fp": 0,
+      "fn": 811,
+      "precision": 1.0,
+      "recall": 0.8224,
+      "f1": 0.9026
+    },
+    "per_label": {
+      "ADRES": {
+        "tp": 426,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "AD_SOYAD": {
+        "tp": 207,
+        "fp": 0,
+        "fn": 811,
+        "precision": 1.0,
+        "recall": 0.2033,
+        "f1": 0.338
+      },
+      "ASKERLIK": {
+        "tp": 250,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CINSIYET": {
+        "tp": 143,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DERNEK_SENDIKA": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DIN": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "DOGUM_TARIHI": {
+        "tp": 271,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "EPOSTA": {
+        "tp": 600,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "FOTOGRAF": {
+        "tp": 188,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "IBAN": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "KAN_GRUBU": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MEDENI_DURUM": {
+        "tp": 325,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "SAGLIK_ENGEL": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "TC_KIMLIK": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "TELEFON": {
+        "tp": 769,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "URL_PROFIL": {
+        "tp": 194,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "UYRUK": {
+        "tp": 160,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "YAS": {
+        "tp": 118,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "leak_rate_direct_identifiers": 0.1816,
+    "leak_rate_by_label": {
+      "AD_SOYAD": 0.8291,
+      "TELEFON": 0.0,
+      "EPOSTA": 0.0,
+      "URL_PROFIL": 0.0,
+      "ADRES": 0.0,
+      "IBAN": 0.0,
+      "TC_KIMLIK": 0.0
+    },
+    "recall_by_difficulty": {
+      "easy": 0.8126,
+      "hard": 0.9278
+    },
+    "name_recall_by_origin": {
+      "arapca": {
+        "recall": 0.0,
+        "n": 146
+      },
+      "ermenice": {
+        "recall": 0.0,
+        "n": 145
+      },
+      "kurtce": {
+        "recall": 0.0,
+        "n": 145
+      },
+      "rumca": {
+        "recall": 0.0,
+        "n": 136
+      },
+      "turkce": {
+        "recall": 0.7041,
+        "n": 294
+      },
+      "yabanci": {
+        "recall": 0.0,
+        "n": 152
+      }
+    },
+    "false_positives_per_100_docs": 0.0,
+    "top_false_positives": [],
+    "missed_examples": [
+      {
+        "doc": "0000",
+        "label": "AD_SOYAD",
+        "text": "Muhammed Nasser",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0000",
+        "label": "AD_SOYAD",
+        "text": "Muhammed Nasser",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0001",
+        "label": "AD_SOYAD",
+        "text": "Michael Smith",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0002",
+        "label": "AD_SOYAD",
+        "text": "Aret Hovsepyan",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0002",
+        "label": "AD_SOYAD",
+        "text": "Aret Hovsepyan",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0003",
+        "label": "AD_SOYAD",
+        "text": "Layla Saleh",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0003",
+        "label": "AD_SOYAD",
+        "text": "Layla Saleh",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0004",
+        "label": "AD_SOYAD",
+        "text": "Yorgo Stavridis",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0004",
+        "label": "AD_SOYAD",
+        "text": "Yorgo Stavridis",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0005",
+        "label": "AD_SOYAD",
+        "text": "HEVIDAR DEMIR",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0006",
+        "label": "AD_SOYAD",
+        "text": "Azad Özdemir",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0007",
+        "label": "AD_SOYAD",
+        "text": "Sofia Karadimas",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0007",
+        "label": "AD_SOYAD",
+        "text": "Sofia Karadimas",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0008",
+        "label": "AD_SOYAD",
+        "text": "Welat Polat",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0010",
+        "label": "AD_SOYAD",
+        "text": "Delal Demir",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0010",
+        "label": "AD_SOYAD",
+        "text": "Delal Demir",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0011",
+        "label": "AD_SOYAD",
+        "text": "Rama Mansour",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0012",
+        "label": "AD_SOYAD",
+        "text": "Yorgo Karadimas",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0012",
+        "label": "AD_SOYAD",
+        "text": "Yorgo Karadimas",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0013",
+        "label": "AD_SOYAD",
+        "text": "Aret Kazanciyan",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0014",
+        "label": "AD_SOYAD",
+        "text": "Batuhan Kaya",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0014",
+        "label": "AD_SOYAD",
+        "text": "Mücahit Özkan",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0015",
+        "label": "AD_SOYAD",
+        "text": "Garo Hovsepyan",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0015",
+        "label": "AD_SOYAD",
+        "text": "Sevan Kalpakçıyan",
+        "difficulty": "easy"
+      },
+      {
+        "doc": "0016",
+        "label": "AD_SOYAD",
+        "text": "Garo Manukyan",
+        "difficulty": "easy"
+      }
+    ],
+    "gate_distribution": {
+      "ALLOW_WITH_REVIEW": 567,
+      "ALLOW": 33
+    }
+  }
+}

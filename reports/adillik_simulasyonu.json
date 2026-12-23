@@ -1,0 +1,209 @@
+{
+  "ayarlar": {
+    "seed": 2026,
+    "ilan": 40,
+    "basvuru_ilan": 1000,
+    "top_k": 50,
+    "yanlilik_kadin_logit": -0.7,
+    "yanlilik_45plus_logit": -0.9,
+    "NOT": "Sentetik; gruplar arası gerçek beceri farkı YOK; fark = işveren yanlılığı + vekil değişkenler."
+  },
+  "model_katsayilari_naif": {
+    "sabit": -1.696,
+    "ilana_uygunluk": 0.749,
+    "askerlik_beyani": 0.543,
+    "mezuniyet_35-44": -0.006,
+    "mezuniyet_45+": -0.785,
+    "kariyer_boslugu_yil": -0.093,
+    "okul_kademe1": 0.309,
+    "okul_kademe3": 0.089
+  },
+  "A_naif_tiklama_modeli": {
+    "gruplar": {
+      "kadin": {
+        "n": 20077,
+        "secilme_orani": 0.0208,
+        "nitelikli_secilme_orani(TPR)": 0.1303
+      },
+      "erkek": {
+        "n": 19923,
+        "secilme_orani": 0.0795,
+        "nitelikli_secilme_orani(TPR)": 0.3985
+      },
+      "yas_<35": {
+        "n": 17969,
+        "secilme_orani": 0.0621,
+        "nitelikli_secilme_orani(TPR)": 0.3366
+      },
+      "yas_35-44": {
+        "n": 13950,
+        "secilme_orani": 0.0577,
+        "nitelikli_secilme_orani(TPR)": 0.3032
+      },
+      "yas_45+": {
+        "n": 8081,
+        "secilme_orani": 0.0098,
+        "nitelikli_secilme_orani(TPR)": 0.059
+      }
+    },
+    "dengesiz_etki_cinsiyet(kadin/erkek)": 0.262,
+    "dengesiz_etki_yas(min/max)": 0.158,
+    "firsat_esitligi_farki_cinsiyet(kadin-erkek, TPR)": -0.268,
+    "firsat_esitligi_farki_yas(max-min, TPR)": 0.278,
+    "kesisimsel": {
+      "kadin_<35": {
+        "n": 9025,
+        "secilme_orani": 0.0255
+      },
+      "kadin_45+": {
+        "n": 4049,
+        "secilme_orani": 0.0037
+      },
+      "erkek_<35": {
+        "n": 8944,
+        "secilme_orani": 0.0991
+      },
+      "erkek_45+": {
+        "n": 4032,
+        "secilme_orani": 0.0159
+      }
+    },
+    "kesisimsel_min/max": 0.037
+  },
+  "B_olcut_tabanli_skor": {
+    "gruplar": {
+      "kadin": {
+        "n": 20077,
+        "secilme_orani": 0.0485,
+        "nitelikli_secilme_orani(TPR)": 0.2995
+      },
+      "erkek": {
+        "n": 19923,
+        "secilme_orani": 0.0515,
+        "nitelikli_secilme_orani(TPR)": 0.3007
+      },
+      "yas_<35": {
+        "n": 17969,
+        "secilme_orani": 0.0494,
+        "nitelikli_secilme_orani(TPR)": 0.2986
+      },
+      "yas_35-44": {
+        "n": 13950,
+        "secilme_orani": 0.0507,
+        "nitelikli_secilme_orani(TPR)": 0.3027
+      },
+      "yas_45+": {
+        "n": 8081,
+        "secilme_orani": 0.0501,
+        "nitelikli_secilme_orani(TPR)": 0.2991
+      }
+    },
+    "dengesiz_etki_cinsiyet(kadin/erkek)": 0.942,
+    "dengesiz_etki_yas(min/max)": 0.974,
+    "firsat_esitligi_farki_cinsiyet(kadin-erkek, TPR)": -0.001,
+    "firsat_esitligi_farki_yas(max-min, TPR)": 0.004,
+    "kesisimsel": {
+      "kadin_<35": {
+        "n": 9025,
+        "secilme_orani": 0.0458
+      },
+      "kadin_45+": {
+        "n": 4049,
+        "secilme_orani": 0.0474
+      },
+      "erkek_<35": {
+        "n": 8944,
+        "secilme_orani": 0.0531
+      },
+      "erkek_45+": {
+        "n": 4032,
+        "secilme_orani": 0.0528
+      }
+    },
+    "kesisimsel_min/max": 0.863
+  },
+  "referans_gercek_beceri": {
+    "gruplar": {
+      "kadin": {
+        "n": 20077,
+        "secilme_orani": 0.0502,
+        "nitelikli_secilme_orani(TPR)": 0.3264
+      },
+      "erkek": {
+        "n": 19923,
+        "secilme_orani": 0.0498,
+        "nitelikli_secilme_orani(TPR)": 0.3072
+      },
+      "yas_<35": {
+        "n": 17969,
+        "secilme_orani": 0.0494,
+        "nitelikli_secilme_orani(TPR)": 0.3176
+      },
+      "yas_35-44": {
+        "n": 13950,
+        "secilme_orani": 0.0497,
+        "nitelikli_secilme_orani(TPR)": 0.3122
+      },
+      "yas_45+": {
+        "n": 8081,
+        "secilme_orani": 0.052,
+        "nitelikli_secilme_orani(TPR)": 0.3221
+      }
+    },
+    "dengesiz_etki_cinsiyet(kadin/erkek)": 1.008,
+    "dengesiz_etki_yas(min/max)": 0.95,
+    "firsat_esitligi_farki_cinsiyet(kadin-erkek, TPR)": 0.019,
+    "firsat_esitligi_farki_yas(max-min, TPR)": 0.01,
+    "kesisimsel": {
+      "kadin_<35": {
+        "n": 9025,
+        "secilme_orani": 0.0482
+      },
+      "kadin_45+": {
+        "n": 4049,
+        "secilme_orani": 0.0543
+      },
+      "erkek_<35": {
+        "n": 8944,
+        "secilme_orani": 0.0505
+      },
+      "erkek_45+": {
+        "n": 4032,
+        "secilme_orani": 0.0496
+      }
+    },
+    "kesisimsel_min/max": 0.888
+  },
+  "geri_besleme_turlari_naif": [
+    {
+      "tur": 0,
+      "di_cinsiyet": 0.306,
+      "di_yas": 0.147,
+      "kesisimsel_min/max": 0.021
+    },
+    {
+      "tur": 1,
+      "di_cinsiyet": 0.263,
+      "di_yas": 0.184,
+      "kesisimsel_min/max": 0.02
+    },
+    {
+      "tur": 2,
+      "di_cinsiyet": 0.252,
+      "di_yas": 0.181,
+      "kesisimsel_min/max": 0.018
+    },
+    {
+      "tur": 3,
+      "di_cinsiyet": 0.255,
+      "di_yas": 0.2,
+      "kesisimsel_min/max": 0.021
+    },
+    {
+      "tur": 4,
+      "di_cinsiyet": 0.252,
+      "di_yas": 0.224,
+      "kesisimsel_min/max": 0.021
+    }
+  ]
+}

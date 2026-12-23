@@ -1,0 +1,54 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><title>Demo CV 0000</title>
+<style>body{font:14px/1.5 Segoe UI,Arial,sans-serif;margin:24px;color:#222}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+pre{white-space:pre-wrap;background:#f6f6f6;border:1px solid #ddd;padding:12px;border-radius:6px}
+.gate{display:inline-block;padding:4px 12px;border-radius:12px;color:#fff;background:#ef6c00;font-weight:600}
+sup{font-size:9px;color:#444;margin-left:2px} td,th{border:1px solid #ccc;padding:2px 8px} table{border-collapse:collapse}
+.note{background:#fff8e1;border:1px solid #ffe082;padding:8px 12px;border-radius:6px}</style>
+<h2>Demo CV 0000</h2>
+<p>Kapı kararı: <span class="gate">ALLOW_WITH_REVIEW</span> &nbsp; (ALLOW: LLM'e gidebilir · ALLOW_WITH_REVIEW: hassas içerik kaldırıldı, Gözetmen'e bildirildi · BLOCK: LLM'e gönderilmez)</p>
+<div class="cols"><div><h3>Girdi (tespit edilenler işaretli)</h3><pre>Resume
+<mark style="background:#ffd9a8" title="AD_SOYAD · kisisel · mask">AZAD KURT<sup>AD_SOYAD</sup></mark>
+Grafik Tasarımcı
+
+Contact
+Phone: <mark style="background:#ffd9a8" title="TELEFON · kisisel · mask">0 (312) 355 93 16<sup>TELEFON</sup></mark>
+Email: <mark style="background:#ffd9a8" title="EPOSTA · kisisel · mask">a_kurt@yahoo.com<sup>EPOSTA</sup></mark>
+GitHub: <mark style="background:#ffd9a8" title="URL_PROFIL · kisisel · mask">github.com/azadkurt<sup>URL_PROFIL</sup></mark>
+<mark style="background:#ffb3b3" title="MEDENI_DURUM · dolayli_hassas · drop">Marital Status: Married<sup>MEDENI_DURUM</sup></mark>
+<mark style="background:#ffb3b3" title="UYRUK · dolayli_hassas · drop">Nationality: Turkish<sup>UYRUK</sup></mark>
+
+Experience
+Sevgi Eğitim Kurumları - İnsan Kaynakları Uzmanı (2012 - 2013)
+Mert Yazılım Ltd. Şti. - Satış Temsilcisi (2013 - 2015)
+- Telefon görüşmelerini yöneten çağrı merkezi ekibine liderlik ettim.
+- GNO: 3.42/4.00, onur öğrencisi.
+- 2019 - 2022 yılları arasında ERP geçiş projesini yönettim.
+
+Education
+Anadolu Üniversitesi, Elektrik-Elektronik, 2005-2009
+</pre></div>
+<div><h3>Bulut LLM'e giden metin</h3><pre>Resume
+[AD_SOYAD]
+Grafik Tasarımcı
+
+Contact
+Phone: [TELEFON]
+Email: [EPOSTA]
+GitHub: [URL_PROFIL]
+[KALDIRILDI]
+[KALDIRILDI]
+
+Experience
+Sevgi Eğitim Kurumları - İnsan Kaynakları Uzmanı (2012 - 2013)
+Mert Yazılım Ltd. Şti. - Satış Temsilcisi (2013 - 2015)
+- Telefon görüşmelerini yöneten çağrı merkezi ekibine liderlik ettim.
+- GNO: 3.42/4.00, onur öğrencisi.
+- 2019 - 2022 yılları arasında ERP geçiş projesini yönettim.
+
+Education
+Anadolu Üniversitesi, Elektrik-Elektronik, 2005-2009
+</pre></div></div>
+<h3>Bulgu sayıları (ham değer günlüğe yazılmaz)</h3><table><tr><th>Tür</th><th>Adet</th></tr><tr><td>AD_SOYAD</td><td>1</td></tr><tr><td>EPOSTA</td><td>1</td></tr><tr><td>MEDENI_DURUM</td><td>1</td></tr><tr><td>TELEFON</td><td>1</td></tr><tr><td>URL_PROFIL</td><td>1</td></tr><tr><td>UYRUK</td><td>1</td></tr></table>
+<p class="note">Bu çıktı SENTETİK veriyle üretilmiştir. Kural tabanlı tespit kusursuz değildir; kalıntı risk için
+bkz. reports/evaluation.md ve Yönetişim Dosyası Bölüm 6.</p></html>
