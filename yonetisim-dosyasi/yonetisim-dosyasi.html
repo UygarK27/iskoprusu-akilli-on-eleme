@@ -1,0 +1,1583 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><title>Yönetişim Dosyası — İşKöprüsü Akıllı Ön Eleme</title>
+<style>
+@page { size: A4; margin: 15mm 14mm 17mm 14mm;
+        @bottom-center { content: counter(page); font: 8pt 'Segoe UI', Arial, sans-serif; color: #666; }
+        @bottom-left { content: "Yönetişim Dosyası · İşKöprüsü Akıllı Ön Eleme"; font: 7.5pt 'Segoe UI', Arial, sans-serif; color: #999; } }
+@page :first { @bottom-center { content: none } @bottom-left { content: none } }
+* { box-sizing: border-box; }
+html { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 10pt; line-height: 1.4; color: #1d1d1f; }
+body { margin: 0; counter-reset: sec; }
+h1 { font-size: 22pt; margin: 0 0 4pt; color: #0b3d6e; }
+h2 { font-size: 13.5pt; color: #0b3d6e; border-bottom: 2px solid #0b3d6e; padding-bottom: 2pt; margin: 14pt 0 6pt; break-after: avoid; }
+h2:not(.unnumbered) { counter-increment: sec; }
+h2:not(.unnumbered)::before { content: "Bölüm " counter(sec) " — "; }
+h3 { font-size: 10.5pt; color: #0b3d6e; margin: 9pt 0 3pt; break-after: avoid; }
+p { margin: 3pt 0 5pt; text-align: left; }
+ul, ol { margin: 2pt 0 5pt; padding-left: 15pt; } li { margin: 1.5pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 8.5pt; line-height: 1.3; }
+th, td { border: 0.6pt solid #b5bcc7; padding: 2pt 3.5pt; vertical-align: top; text-align: left; }
+th { background: #e8eef6; color: #0b3d6e; font-weight: 600; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+code { font-family: Consolas, monospace; font-size: 0.92em; background: #f1f3f6; padding: 0 2pt; border-radius: 2pt; }
+.assume { border-left: 3pt solid #b9770e; background: #fff8e8; padding: 3pt 8pt; margin: 6pt 0; break-inside: avoid; }
+.assume p { margin: 0 0 2pt; } .assume ul { margin: 0; }
+.nogo { border-left: 3pt solid #922b21; background: #fdeeee; padding: 3pt 8pt; margin: 6pt 0; break-inside: avoid; }
+.nogo p { margin: 0; }
+.mcard table { font-size: 8.1pt; }
+.mcard td:first-child { width: 17%; font-weight: 600; background: #f6f8fb; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+.cover .band { background: #0b3d6e; color: #fff; padding: 26mm 14mm 14mm; margin: -15mm -14mm 0; }
+.cover .band h1 { color: #fff; font-size: 27pt; line-height: 1.15; }
+.cover .band .sub { font-size: 13pt; opacity: .92; margin-top: 6pt; }
+.cover table { font-size: 10.5pt; width: 100%; margin-top: 14mm; } .cover td { padding: 6pt 8pt; border: 0.6pt solid #cfd6df; }
+.cover td:first-child { width: 28%; background: #eef2f8; font-weight: 600; color: #0b3d6e; }
+.ph { background: #fff2a8; padding: 0 3pt; border-radius: 2pt; }
+.cover .note { font-size: 8.5pt; color: #555; }
+.toc { page-break-after: always; } .toc h2 { margin-top: 0; }
+.toc table { font-size: 10.5pt; } .toc td { border: none; border-bottom: 0.5pt dotted #999; padding: 4pt 2pt; } .toc td:last-child { text-align: right; width: 12%; }
+.appx { page-break-before: always; } .appx h2 { margin-top: 0; }
+.diagram { text-align: center; } .diagram img { max-width: 100%; max-height: 215mm; }
+.caption { font-size: 8.4pt; color: #444; margin-top: 4pt; text-align: left; }
+.small { font-size: 8pt; } .kaynak p { margin: 2pt 0; font-size: 8.4pt; }
+</style><body><section class="cover"><div class="band">
+<div style="font-size:11pt;letter-spacing:.5pt;opacity:.85">YAPAY ZEKA İÇİN VERİ YÖNETİŞİMİ VE ETİK ÇERÇEVELER · 2026-27 GÜZ · DÖNEM PROJESİ</div>
+<h1 style="margin-top:14mm">Yönetişim Dosyası</h1><div class="sub">İşKöprüsü — Akıllı Ön Eleme (yüksek riskli işe alım YZ sistemi)</div></div>
+<div><table>
+<tr><td>Grup no</td><td>Yok (tek üyeli)</td></tr>
+<tr><td>Üye</td><td>Uygar Keçeli – 221401023</td></tr>
+<tr><td>Vaka</td><td>Vaka B · İşKöprüsü – Akıllı Ön Eleme</td></tr>
+<tr><td>İz (çalışan çıktı)</td><td>İz B · Mimari + çalışan bileşen</td></tr>
+<tr><td>Depo</td><td>https://github.com/UygarK27/iskoprusu-akilli-on-eleme</td></tr>
+<tr><td>Sürüm / tarih</td><td>v1.0 (teslim sürümü) · Aralık 2026</td></tr></table></div>
+<div class="note"><b>Veri notu:</b> Bu dosyadaki ve depodaki tüm sayısal sonuçlar <b>sentetik</b> veriye dayanır; mekanizmayı gösterir, gerçek dünya performansı iddiası değildir. Hukuki dayanaklar ve tarihler Hukuk tarafından teyit edilmelidir.<br>
+<b>Yapay zeka kullanımı:</b> Bu dosya ve depo Claude (Anthropic) yardımıyla hazırlanmıştır; ayrıntılar Yapay Zeka Kullanım Günlüğü'ndedir.</div></section><section class="toc"><h2 class="unnumbered">İçindekiler</h2><table><tr><td>Yönetici özeti</td><td>3</td></tr><tr><td>Bölüm 1 — Problem, kullanıcılar ve risk sınıfı</td><td>3</td></tr><tr><td>Bölüm 2 — Veri envanteri ve mimari kararı</td><td>4</td></tr><tr><td>Bölüm 3 — Veri kalitesi planı</td><td>5</td></tr><tr><td>Bölüm 4 — Üstveri: iş sözlüğü, veri sözleşmesi ve soyağacı</td><td>7</td></tr><tr><td>Bölüm 5 — Sahiplik ve RACI</td><td>8</td></tr><tr><td>Bölüm 6 — Gizlilik, güvenlik ve KVKK</td><td>9</td></tr><tr><td>Bölüm 7 — Eğitim verisi, etiketleme ve yanlılık</td><td>11</td></tr><tr><td>Bölüm 8 — Model kartı, açıklanabilirlik ve izleme</td><td>12</td></tr><tr><td>Sonuç: yayın kapıları, açık riskler ve 90 günlük plan</td><td>14</td></tr></table><p class="small">Gövde yönetici özeti, 8 bölüm ve sonuçtan oluşur; her bölüm "yapmayacaklarımız" ve "Varsayımlarımız" ile biter. Ekler (diyagramlar, kaynakça) sayfa sınırına dâhil değildir.</p></section><main><h2 class="unnumbered">Yönetici özeti</h2>
+<p>İşKöprüsü'nün "Akıllı Ön Eleme" ürünü ~4 milyon özgeçmişi ilan ölçütlerine göre sıralıyor ve bulut LLM ile 5 cümlelik özet üretiyor. Bu, <strong>AI Act Annex III 4(a) kapsamında yüksek riskli</strong> bir sistemdir ve ürün taslağı (geçmiş tıklamalarla öğrenen skor, ilk 50 + "daha düşük uygunluk" etiketi, "tarafsız" sloganı, davranış verisi) mevcut haliyle hem KVKK hem adillik açısından savunulamaz. Bu dosya, 3 aylık takvim içinde <strong>güvenle yayınlanabilir bir sürümün</strong> yönetişim tasarımını verir. Beş temel karar:</p>
+<ol>
+<li><strong>Etiket tıklama değil, ölçüt kapsamasıdır.</strong> Skor, işverenin tanımladığı zorunlu/tercih edilen niteliklerle profilin örtüşmesidir; deterministik, gerekçeli, sürümlüdür. Sentetik simülasyonda tıklamayla eğitilmiş model, cinsiyet sütunu olmasa bile kadın/erkek seçilme oranını <strong>0,26</strong>'ya düşürdü (eşik 0,80); ölçüt tabanlı skor <strong>0,94</strong> verdi (Bölüm 7).</li>
+<li><strong>Lakehouse + beş varlıklı MDM</strong>; her gold tablosunun sözleşmesi, sahibi ve soyağacı var (Bölüm 2–4).</li>
+<li><strong>Buluta giden her metin önce PII Guard'dan geçer</strong>: kişisel veri maskelenir, özel nitelikli/dolaylı hassas alan kaldırılır, kalıntı varsa gönderim engellenir. Bu, <strong>çalışan ve ölçülmüş bileşenimizdir</strong> (Bölüm 6, <code>pii_guard/</code>).</li>
+<li><strong>İnsan gözetimi iş akışının içindedir</strong>: sıralama öneridir; "Sıralama Dışı Adaylar" eşit erişimle görünür; itiraz insan incelemesine gider; Model Sahibi'nin kill switch yetkisi vardır (Bölüm 5, 8).</li>
+<li><strong>Hassas nitelikler yalnızca ayrı, kısıtlı bir denetim deposunda</strong> durur; model ve işveren göremez (Bölüm 6, 7).</li>
+</ol>
+<p><strong>Bilerek yapmadıklarımız:</strong> fotoğraf/yaş/medeni durum/askerlik/okul adı/davranış verisinden skor türetmek; işveren verisini v1'e almak; otomatik red eşiği; özel nitelikli veri toplamak; "tarafsız" iddiası. Her bölümün sonunda <em>yapmayacaklarımız</em> ve <em>varsayımlarımız</em> listelenir. Sayısal sonuçların tamamı <strong>sentetik veriye</strong> dayanır ve mekanizmayı gösterir, gerçek dünya performansı iddiası değildir.</p><h2>Problem, kullanıcılar ve risk sınıfı</h2>
+<p><strong>1.1 Problem ve kapsam.</strong> İşKöprüsü ~4 milyon özgeçmiş ve ~25 bin işverenle çalışan bir işe alım platformudur. "Akıllı Ön Eleme", bir ilana yapılan başvuruları bir <em>uygunluk skoruyla</em> sıralar ve her aday için bulut LLM ile 5 cümlelik özet üretir; taslakta ilk 50 aday gösterilir, gerisi "daha düşük uygunluk" olarak etiketlenir. Ürün için süre <strong>3 aydır</strong>. Kapsam dışı: iş ilanı önerisi, aday-aday eşleştirme, işveren kendi verisini ekleme (v1). Bu dosya yalnızca ön eleme sıralamasını ve özetini ele alır.</p>
+<p><strong>1.2 Kullanıcılar ve etkilenenler.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Taraf</th>
+<th>Rol</th>
+<th>Sistemle ilişkisi</th>
+<th>Başlıca risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aday</td>
+<td>Etkilenen kişi (KVKK ilgili kişi)</td>
+<td>CV yükler; sıralanır, özetlenir</td>
+<td>Haksız dışlanma, ayrımcılık, kişisel verinin buluta gitmesi, itiraz edememe</td>
+</tr>
+<tr>
+<td>İşveren İK uzmanı</td>
+<td>Kullanıcı (AI Act: <em>deployer</em>; KVKK: veri sorumlusu — varsayım)</td>
+<td>Sıralı listeyi görür, karar verir</td>
+<td>Otomasyon yanlılığı ("sistem öyle dedi"), kendi yasal sorumluluğunu bilmemek</td>
+</tr>
+<tr>
+<td>Risk ve Uyum / KVKK sorumlusu</td>
+<td>Denetim</td>
+<td>Adillik, gizlilik, olay</td>
+<td>Yetkisiz kalması, ürün baskısı</td>
+</tr>
+<tr>
+<td>Veri Gözetmeni, Platform</td>
+<td>Veri yönetişimi, altyapı</td>
+<td>Kalite, sözlük, erişim</td>
+<td>Kapasite</td>
+</tr>
+<tr>
+<td>İşKöprüsü (sağlayıcı)</td>
+<td>AI Act <em>provider</em>; KVKK veri sorumlusu</td>
+<td>Sistemi geliştirir, piyasaya sunar</td>
+<td>Yüksek riskli sistem yükümlülükleri, itibar</td>
+</tr>
+<tr>
+<td>Bulut LLM sağlayıcısı</td>
+<td>Veri işleyen / GPAI sağlayıcı</td>
+<td>Özet üretir</td>
+<td>Aktarım, saklama, model değişikliği</td>
+</tr>
+</tbody>
+</table>
+<p><strong>1.3 Risk sınıfı: yüksek riskli.</strong> AI Act Annex III md. 4(a), işe alımda "başvuruları analiz etmek ve filtrelemek, adayları değerlendirmek/sıralamak" için kullanılan sistemleri yüksek riskli sayar. Sistem gerçek kişileri <strong>profillediği</strong> için Art. 6(3) istisnası da uygulanamaz (profilleme her durumda yüksek risk). Sonuçta aşağıdaki yükümlülükler bize (sağlayıcı) ve işverene (deployer) dağılır:</p>
+<table>
+<thead>
+<tr>
+<th>Yükümlülük</th>
+<th>Madde</th>
+<th>Bu dosyada karşılığı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Risk yönetim sistemi</td>
+<td>9</td>
+<td>Bölüm 1, 8 (olay planı, risk kaydı)</td>
+</tr>
+<tr>
+<td>Veri ve veri yönetişimi; yanlılık incelemesi</td>
+<td>10</td>
+<td>Bölüm 3, 7</td>
+</tr>
+<tr>
+<td>Teknik dokümantasyon; kayıt tutma</td>
+<td>11, 12, Annex IV</td>
+<td>Bölüm 4 (soyağacı), Karar Günlüğü, Bölüm 8</td>
+</tr>
+<tr>
+<td>Şeffaflık ve kullanım talimatı; insan gözetimi</td>
+<td>13, 14</td>
+<td>Bölüm 5, 8; ADR-0004</td>
+</tr>
+<tr>
+<td>Doğruluk, sağlamlık, siber güvenlik</td>
+<td>15</td>
+<td>Bölüm 3, 6, 8</td>
+</tr>
+<tr>
+<td>Kalite yönetim sistemi; piyasa sonrası izleme; ciddi olay</td>
+<td>17, 72, 73</td>
+<td>Bölüm 5, 8</td>
+</tr>
+<tr>
+<td>Deployer: bilgilendirme ve açıklama hakkı</td>
+<td>26(7), 26(11), 86</td>
+<td>Bölüm 6 (aydınlatma), 8 (açıklama düzeyleri)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tarih notu:</em> Annex III yükümlülüklerinin uygulanma tarihi "Dijital Omnibus" ile ertelenmiştir: <strong>Regulation (EU) 2026/1744</strong> (8 Temmuz 2026; Official Journal L, 24.7.2026; yayımından üç gün sonra yürürlükte), 2024/1689 sayılı Tüzüğün md. 113'ünü değiştirerek Bölüm III Kısım 1–3 yükümlülüklerinin yüksek riskli <strong>Annex III</strong> sistemleri için <strong>2 Aralık 2027</strong>'de, Annex I sistemleri için 2 Ağustos 2028'de uygulanmasını öngörür (EUR-Lex'teki yayımlanmış metinden Aralık 2026'da doğrulandı). Aynı düzenleme, yanlılık tespiti için özel nitelikli veri işleme istisnasını md. 10(5)'ten çıkarıp yeni <strong>md. 4a</strong>'ya taşımıştır (bkz. Bölüm 6.4). Tasarım tarihten bağımsız olarak şimdi uyumlu yapılmıştır. KVKK yükümlülükleri hâlihazırda geçerlidir.</p>
+<p><strong>1.4 Ürün taslağındaki sorunlu noktalar ve kararımız.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Taslakta</th>
+<th>Sorun</th>
+<th>Kararımız</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Etiket: geçmiş işveren tıklamaları</td>
+<td>Yanlılığı ve konum etkisini öğrenir; "tıklamadı" ≠ "uygun değil"</td>
+<td>Etiket = ölçüt kapsama skoru; tıklama yalnızca izleme (ADR-0002)</td>
+</tr>
+<tr>
+<td>İlk 50 + "daha düşük uygunluk" etiketi</td>
+<td>Etiketleme/otomasyon yanlılığı, geri besleme döngüsü</td>
+<td>"Sıralama Dışı Adaylar" listesi, eşit erişim, belirsizlik aralığı (ADR-0004)</td>
+</tr>
+<tr>
+<td>Pazarlama: "yapay zeka ile tarafsız işe alım"</td>
+<td>Ölçülmemiş/yanıltıcı vaat</td>
+<td>Kaldırılır; ölçülen, doğrulanabilir ifade</td>
+</tr>
+<tr>
+<td>İlanlarda "genç ve dinamik", "askerliğini tamamlamış"</td>
+<td>Yaş/cinsiyet ayrımcılığı kaynağında üretiliyor</td>
+<td>İlan linter'ı: düzeltmeden yayın yok</td>
+</tr>
+<tr>
+<td>Platform davranış verisi</td>
+<td>Aday bilgisi dışı, vekil (cihaz, saat, hız)</td>
+<td>Skor girdisi değil</td>
+</tr>
+<tr>
+<td>İşverenler kendi verisini eklemek istiyor</td>
+<td>Kirlenme, amaç dışı kullanım, sorumluluk belirsizliği</td>
+<td>v1 dışı; v2'de izole kiracı</td>
+</tr>
+<tr>
+<td>3 ay takvim</td>
+<td>Baskı = atlanan kapılar</td>
+<td>Kademeli yayın: gölge → pilot → genel; kapılar Model Sahibi'nde</td>
+</tr>
+</tbody>
+</table>
+<p><strong>1.5 Başarı ölçütleri.</strong> (i) Ölçüt kapsamasına göre sıralama kalitesi (bağımsız altın kümede insan paneliyle uyum, Cohen κ ≥ 0,70); (ii) adillik: ilk-N'ye girme oranlarında DI ≥ 0,80, fırsat eşitliği farkı ≤ 0,05; (iii) buluta giden kişisel veri = 0 (kanarya testi); (iv) itirazların süresinde ve gerekçeli yanıtlanması; (v) işveren memnuniyeti (mülakat davet oranı) — ancak (ii)–(iv) sağlanmadan (v) yayın gerekçesi olamaz.</p>
+<div class="nogo"><p><strong>Yapmayacaklarımız ve nedeni.</strong> Adayı otomatik reddetmeyeceğiz (md. 14; itiraz hakkı). "Tarafsız" demeyeceğiz (ölçülmeden iddia edilmez). Skoru LLM'e bırakmayacağız (açıklanamaz, sürüme duyarlı). Hukuki görüşü bu dosyayla ikame etmeyeceğiz.</p></div>
+<div class="assume"><p><strong>Varsayımlarımız.</strong></p>
+<ul>
+<li>İşveren, karar süreci üzerinde asıl kontrolü elinde tutan veri sorumlusudur; İşKöprüsü hem veri sorumlusu (aday hesabı için) hem sağlayıcıdır. <em>Teyit: Hukuk.</em></li>
+<li>"Münhasıran otomatik karar" tanımı (KVKK md. 11/g) bakımından işveren kararı insan verdiği için tam kapsamda olmayabilir; yine de itiraz yolu iyi uygulama olarak sunulur. <em>Teyit: Hukuk.</em></li>
+<li>Annex III tarihi (2 Aralık 2027) Regulation (EU) 2026/1744'ün yayımlanmış metninden doğrulanmıştır; sonraki değişiklikler izlenir.</li>
+<li>Ürün, Türkiye'deki adayları ve AB ile ilişkili işverenleri kapsar; yani hem KVKK hem AI Act geçerlidir.</li>
+<li>4 milyon CV'nin hukuki dayanağı ve saklama süreleri mevcut platformda belgelenmiştir; bu dosya yeni kullanım (YZ ile sıralama/özet) için <strong>ek</strong> aydınlatma gerektirdiğini varsayar.</li>
+</ul></div><h2>Veri envanteri ve mimari kararı</h2>
+<p><strong>2.1 Veri envanteri.</strong> Sınıf: <strong>K</strong> = kişisel veri, <strong>Ö</strong> = özel nitelikli (KVKK md. 6), <strong>D</strong> = dolaylı hassas (ayrımcılık riski taşıyan, özel nitelikli olmayan), <strong>—</strong> = kişisel değil.</p>
+<table>
+<thead>
+<tr>
+<th>Veri kümesi</th>
+<th>İçerik</th>
+<th>Kaynak / hacim</th>
+<th>Sınıf</th>
+<th>v1 kararı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ham CV dosyaları</td>
+<td>PDF/DOCX; ad, iletişim, fotoğraf, serbest metin</td>
+<td>Adaylar; ~4 M dosya</td>
+<td>K, D, bazen Ö (engel, sendika)</td>
+<td>Bronze'da saklanır, yalnızca servis hesabı okur; skor girdisi değil</td>
+</tr>
+<tr>
+<td>Ayrıştırılmış CV metni/alanları</td>
+<td>Metin, deneyim, beceri, okul, tarih</td>
+<td>Ayrıştırıcı; ~4 M</td>
+<td>K, D</td>
+<td>Silver; maskeli görünüm dışında kimlikle bağlanmaz</td>
+</tr>
+<tr>
+<td>Yapılandırılmış profil</td>
+<td>Yasaklı alanlardan arındırılmış profil</td>
+<td>Silver + MDM</td>
+<td>K (takma adlı)</td>
+<td><strong>Gold veri ürünü</strong>; skorun tek girdisi</td>
+</tr>
+<tr>
+<td>İlan metni ve işveren ölçütleri</td>
+<td>Zorunlu/tercih edilen nitelikler</td>
+<td>İşverenler; ~25 k işveren</td>
+<td>— (ilan dili riskli)</td>
+<td>Linter'dan geçer; skor ölçütü</td>
+</tr>
+<tr>
+<td>Geçmiş tıklama/davet etiketleri</td>
+<td>İşveren tıklama ve davet kayıtları</td>
+<td>Platform günlüğü</td>
+<td>K (takma adlı), D</td>
+<td><strong>Model hedefi değil</strong>; yalnızca denetim, 24 ay, takma adlı</td>
+</tr>
+<tr>
+<td>Platform davranış verisi</td>
+<td>Giriş saati, cihaz, gezinme</td>
+<td>Platform</td>
+<td>K, D</td>
+<td><strong>Kullanılmaz</strong></td>
+</tr>
+<tr>
+<td>Okul/şirket adı (standart dışı)</td>
+<td>"İTÜ", "Istanbul Teknik Üni."</td>
+<td>CV alanları</td>
+<td>D (sosyoekonomik vekil)</td>
+<td>MDM ile standartlaştırılır; doğrulama/kalite içindir, skor özniteliği değildir</td>
+</tr>
+<tr>
+<td>Gönüllü beyan (yeni)</td>
+<td>Cinsiyet, yaş bandı, bölge</td>
+<td>Aday, ayrı ekran</td>
+<td>D</td>
+<td>Yalnızca kısıtlı <strong>Adillik Denetim Deposu</strong> (ADR-0005)</td>
+</tr>
+<tr>
+<td>İşveren-ekstra veri</td>
+<td>İşverenin kendi aday havuzu</td>
+<td>İşveren talebi</td>
+<td>K</td>
+<td><strong>v1 dışı</strong>; v2'de izole kiracı</td>
+</tr>
+<tr>
+<td>LLM çağrı kaydı</td>
+<td>Maskeli istem, yanıt, sürümler</td>
+<td>Özet Servisi</td>
+<td>K (takma adlı)</td>
+<td>Ham değer yok; yalnızca denetim için</td>
+</tr>
+<tr>
+<td>Karar günlüğü</td>
+<td>Skor, gerekçe, sürümler, geçersiz kılma</td>
+<td>Skor/Özet Servisi</td>
+<td>K (takma adlı)</td>
+<td>Eklemeli; AI Act md. 12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2.2 Mimari kararı: lakehouse + MDM.</strong> Kararın özeti (ayrıntı: ADR-0001; diyagramlar Ek-A):</p>
+<table>
+<thead>
+<tr>
+<th>İhtiyaç</th>
+<th>Seçim</th>
+<th>Neden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yapısız CV'ler + yapısal tablolar + denetim izi</td>
+<td>Tek depoda <strong>bronze / silver / gold</strong> katmanları, tablo formatı ile ACID ve <strong>zaman yolculuğu</strong></td>
+<td>"Bu aday o gün hangi profil ve kural sürümüyle sıralandı?" sorusu yanıtlanabilir (md. 12, 86)</td>
+</tr>
+<tr>
+<td>Standart dışı okul/şirket/meslek adları</td>
+<td><strong>MDM</strong>: Aday, Okul/Üniversite, İşveren/Şirket, Pozisyon/Meslek, Beceri taksonomisi</td>
+<td>Tutarlılık kaynağında çözülür; ancak bu alanlar skor özniteliği olmaz</td>
+</tr>
+<tr>
+<td>Sahip/sözlük/kalite eşiği disiplini</td>
+<td>Katalog + soyağacı (OpenMetadata/OpenLineage) ilk günden</td>
+<td>Veri bataklığına karşı</td>
+</tr>
+<tr>
+<td>Hassas verilerin ayrılması</td>
+<td>Kısıtlı şema: <strong>Adillik Denetim Deposu</strong></td>
+<td>Ölçüm yapılır, kullanım engellenir</td>
+</tr>
+</tbody>
+</table>
+<p><em>Seçmediklerimiz.</em> Klasik DWH + ayrı göl (iki kopya, soyağacı kopar; 3 aylık takvime gereksiz karmaşıklık). Şemasız göl (sahipsiz veri yığını, KVKK saklama/silme uygulanamaz). <strong>Aday özgeçmişi gömmeleri + vektör veritabanı:</strong> gömmeler cinsiyet/yaş/köken gibi bilgiyi örtük taşır, açıklanamaz, silme talebinde kişiden ayrılamaz; v1'de yok ve ayrı risk değerlendirmesi olmadan açılmaz.</p>
+<p><strong>2.3 Katman, erişim, saklama.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Katman</th>
+<th>Kim okur</th>
+<th>Saklama</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bronze (ham dosya)</td>
+<td>Yalnızca Emanetçi servis hesabı</td>
+<td>İlan kapanışı + 6 ay (varsayım)</td>
+<td>Şifreli; satır düzeyi erişim yok</td>
+</tr>
+<tr>
+<td>Silver (metin, alanlar)</td>
+<td>Veri bilimci: <strong>maskeli</strong> görünüm</td>
+<td>İlan + 6 ay</td>
+<td>Kimlikle bağ yok</td>
+</tr>
+<tr>
+<td>Gold (profil, skor)</td>
+<td>Skor Servisi; işveren yalnızca kendi ilanı</td>
+<td>Karar günlüğü: 24 ay, takma adlı</td>
+<td>Veri sözleşmesi geçerli</td>
+</tr>
+<tr>
+<td>Adillik Denetim Deposu</td>
+<td>Yalnızca Risk ve Uyum</td>
+<td>24 ay, sonra anonimleştirme</td>
+<td>Agrega sorgu, n ≥ 30</td>
+</tr>
+</tbody>
+</table>
+<div class="nogo"><p><strong>Yapmayacaklarımız ve nedeni.</strong> Veri ambarı ve vektör veritabanını v1'de kurmayacağız (karmaşıklık ve örtük hassas bilgi). Ham CV'yi analiz ortamına kopyalamayacağız (yalnızca maskeli görünüm). İşveren verisini ortak havuza almayacağız (kirlenme, amaç dışı kullanım).</p></div>
+<div class="assume"><p><strong>Varsayımlarımız.</strong></p>
+<ul>
+<li>Mevcut platform CV'leri bir nesne depolamada tutuyor ve olay (event) akışı sağlayabiliyor; yoksa Alım Servisi ilk iş paketidir.</li>
+<li>~4 M CV'nin yalnızca aktif ilanlara başvuran kısmı v1'de işlenir; eski CV'lerin toplu yeniden işlenmesi ayrı hukuki dayanak gerektirir.</li>
+<li>Saklama sürelerinin (ilan + 6 ay; 24 ay) <strong>Hukuk tarafından</strong> teyit edilmesi gerekir; sayılar tasarım varsayımıdır.</li>
+<li>MDM için dış referans listeleri (YÖK üniversite listesi, meslek sınıflaması) lisans/erişim açısından kullanılabilir.</li>
+<li>Bulut sağlayıcı (lakehouse) yalnızca Türkiye/AB bölgelerinde veri tutar; aktarım dayanağı Bölüm 6'dadır.</li>
+</ul></div><h2>Veri kalitesi planı</h2>
+<p><strong>3.1 En kritik üç boyut ve gerekçesi.</strong> Bu üründe kalite sorunu aynı zamanda <strong>adillik</strong> sorunudur: bir alan sistematik olarak bazı gruplarda daha kötü çıkarılıyorsa, o gruplar daha düşük skor alır.</p>
+<ol>
+<li><strong>Doğruluk (çıkarım).</strong> Skor, CV'den çıkarılan deneyim süresi, beceri ve sertifikalara dayanır. Yanlış çıkarım doğrudan yanlış sıralamadır. Risk: tablo/iki sütunlu CV'lerde, Türkçe karakter bozulmasında ve İngilizce CV'lerde çıkarım hatası daha yüksek olabilir.</li>
+<li><strong>Tutarlılık (standardizasyon).</strong> "İTÜ / İstanbul Teknik Üni. / ITU" aynı varlık olmalı; beceri ve meslek adları taksonomiye eşlenmeli. Risk: yurtdışı okullar ve nadir meslekler daha düşük eşleşir → sistematik dezavantaj.</li>
+<li><strong>Bütünlük (eksik alan).</strong> Eksik alan rastgele değildir (MNAR): bakım nedeniyle ara veren, sertifikasını yazmayan aday "eksik" görünür. Risk: eksikliğin cezalandırılması. Karar: eksik = "bilinmiyor", sıfır değil; skor belirsizlik aralığına yansır.</li>
+</ol>
+<p><em>Diğer boyutlar:</em> güncellik (başvuru → gold ≤ 15 dk), benzersizlik (mükerrer başvuru) ve geçerlilik (yasaklı alan yok) de izlenir ancak "üç kritik" değildir.</p>
+<p><strong>3.2 Kalite metrikleri.</strong> Eşiği <strong>Veri Sahibi</strong> belirler, ölçümü <strong>Gözetmen</strong> yapar; eşik aşımında eylem önceden yazılıdır.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Metrik (boyut)</th>
+<th>Ölçüm</th>
+<th>Eşik</th>
+<th>Eşik aşımında eylem</th>
+<th>Sahip (eşik / ölçüm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Ayrıştırma başarı oranı (bütünlük)</td>
+<td>Zorunlu alanları (deneyim, beceri) çıkarılan CV / tüm CV</td>
+<td>≥ %95</td>
+<td>Ayrıştırıcı sürümü dondurulur; başarısız CV'ler Gözetmen kuyruğuna; skor "düşük güven" işaretler</td>
+<td>VS / VG</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Alan doğruluğu (doğruluk)</td>
+<td>Haftalık 200 CV'lik elle doğrulanmış altın örneklem</td>
+<td>≥ %97</td>
+<td>&lt; %95: ayrıştırıcıyı önceki sürüme geri al</td>
+<td>VS / VG</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>MDM eşleşme oranı (tutarlılık)</td>
+<td>Okul/işveren adı standart kayda eşlenen / tümü</td>
+<td>≥ %90</td>
+<td>Eşleşmeyenler gözden geçirme kuyruğuna; eşleşme kuralı güncellenir</td>
+<td>VS / VG</td>
+</tr>
+<tr>
+<td>M4</td>
+<td><strong>Gruplar arası kalite farkı</strong> (doğruluk/bütünlük, adillik)</td>
+<td>M1–M3'ün dosya biçimi, dil, yurtiçi/yurtdışı kırılımında en iyi–en kötü farkı</td>
+<td>≤ 3 puan</td>
+<td>Fark aşılırsa o kırılımda skor "düşük güven" + RU'ya alarm</td>
+<td>VS / VG, RU bilgilendirilir</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>PII sızıntı oranı (geçerlilik/güvenlik)</td>
+<td>Haftalık kanarya CV'ler: buluta giden doğrudan tanımlayıcı sayısı</td>
+<td><strong>0</strong></td>
+<td>LLM çağrıları durdurulur (kill), olay açılır (Bölüm 8)</td>
+<td>RU / EM</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Yasaklı alan oranı (geçerlilik)</td>
+<td>Gold profilde yasaklı alan içeren kayıt</td>
+<td><strong>0</strong></td>
+<td>Hat durur; hatalı dönüşüm sürümü geri alınır</td>
+<td>VS / VG</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>Veri tazeliği (güncellik)</td>
+<td>Başvuru → gold gecikmesi p95</td>
+<td>≤ 15 dk</td>
+<td>&gt; 30 dk: uyarı, Emanetçi inceler</td>
+<td>VS / EM</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>Mükerrer başvuru oranı (benzersizlik)</td>
+<td>Aynı aday-ilan çifti tekrar sayısı</td>
+<td>≤ %2</td>
+<td>Tekilleştirme kuralı; skor çift sayılmaz</td>
+<td>VS / VG</td>
+</tr>
+<tr>
+<td>M9</td>
+<td>İlan linter ihlal oranı (geçerlilik)</td>
+<td>Yayımlanan ilanlarda yasaklı ifade ("genç ve dinamik" vb.)</td>
+<td><strong>0</strong></td>
+<td>Yayın engellenir; işverene düzeltme önerisi</td>
+<td>ÜM / VG</td>
+</tr>
+</tbody>
+</table>
+<p><em>(VS: Veri Sahibi, VG: Veri Gözetmeni, EM: Emanetçi/Platform, RU: Risk ve Uyum, ÜM: Ürün Müdürü.)</em></p>
+<p><strong>3.3 Kaynakta mı, akışta mı düzeltilir?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Sorun</th>
+<th>Kaynakta düzeltme</th>
+<th>Akışta düzeltme</th>
+<th>Kararımız</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standart dışı okul/şirket adı</td>
+<td>Aday formunda otomatik tamamlama (MDM listesi)</td>
+<td>MDM eşleştirme</td>
+<td><strong>İkisi de</strong>; kaynak yeni başvuruları, akış eski 4 M CV'yi kurtarır</td>
+</tr>
+<tr>
+<td>CV biçimi (tablo, iki sütun, tarama)</td>
+<td>İsteğe bağlı yapılandırılmış form alanları</td>
+<td>Ayrıştırıcı + "düşük güven" bayrağı</td>
+<td><strong>Akış</strong> (aday yükünü artırmayız) + kaynakta isteğe bağlı form</td>
+</tr>
+<tr>
+<td>Ayrımcı ilan dili</td>
+<td><strong>İlan linter'ı</strong> (yayın öncesi)</td>
+<td>Skorun yasaklı ölçütleri yok saymasıyla</td>
+<td><strong>Kaynak</strong> — sorun orada doğuyor</td>
+</tr>
+<tr>
+<td>Mükerrer başvuru</td>
+<td>Arayüzde aynı ilana tekrar başvuruyu engelle</td>
+<td>Tekilleştirme</td>
+<td>Kaynak + akış güvenliği</td>
+</tr>
+<tr>
+<td>Eksik alan (MNAR)</td>
+<td>Zorunlu alan koymak (aday kaybı, yan etki)</td>
+<td>"Bilinmiyor" + belirsizlik aralığı</td>
+<td><strong>Akış</strong> — eksikliği cezalandırmayız</td>
+</tr>
+<tr>
+<td>Kişisel veri sızıntısı</td>
+<td>Adaya "CV'nize telefon/TC yazmayın" uyarısı</td>
+<td>PII Guard</td>
+<td><strong>Akış</strong> (kaynak denetlenemez)</td>
+</tr>
+</tbody>
+</table>
+<p>Kalite kapıları veri yolunda sabittir: ham → silver geçişinde Q1 (M1), silver → gold geçişinde Q2 (M3, M6), buluta çıkışta PII Guard kapısı (M5); bir kapı kırmızıysa veri bir sonraki katmana <strong>ilerlemez</strong> (Ek-A, Diyagram 3).</p>
+<div class="nogo"><p><strong>Yapmayacaklarımız ve nedeni.</strong> Kalite skorunu tek bir "ortalama" sayıya indirmeyeceğiz (grup farkı gizlenir). Eksik alanı sıfır sayıp adayı cezalandırmayacağız. Aday formunu zorunlu alanla şişirmeyeceğiz (başvuru kaybı ve kişisel veri fazlalığı — md. 4 "ölçülülük").</p></div>
+<div class="assume"><p><strong>Varsayımlarımız.</strong></p>
+<ul>
+<li>Eşik değerleri (%95, %97, %90, 3 puan, 15 dk) <strong>tasarım hedefidir</strong>; gölge modda gerçek dağılım görüldükten sonra Veri Sahibi tarafından kalibre edilir.</li>
+<li>Haftalık 200 CV'lik elle doğrulama için Aday Destek/Kalite ekibinden insan kapasitesi ayrılır.</li>
+<li>Dosya biçimi, dil ve yurtiçi/yurtdışı kırılımları adayın beyanına değil, <strong>belgenin kendi özelliğine</strong> (dosya türü, dil tespiti, okul ülkesi) göre türetilir; kişi hakkında çıkarım yapılmaz.</li>
+<li>Kanarya CV'ler sentetiktir ve her sürümde güncellenir.</li>
+</ul></div><h2>Üstveri: iş sözlüğü, veri sözleşmesi ve soyağacı</h2>
+<p><strong>4.1 İş sözlüğü.</strong> Aynı kelimeyi farklı ekipler farklı anlıyor: "aday" kimi için hesap, kimi için başvuru. Aşağıdaki tanımlar katalogda yayımlanır; her terimin <strong>sahibi</strong> tanımı değiştirme yetkisine sahiptir.</p>
+<table>
+<thead>
+<tr>
+<th>Terim</th>
+<th>Tanım</th>
+<th>Sahip</th>
+<th>Bağlı veri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aday</strong></td>
+<td>Platformda hesabı olan gerçek kişi (bir kişi = bir kayıt, MDM altın kaydı)</td>
+<td>Veri Sahibi</td>
+<td><code>mdm.aday</code></td>
+</tr>
+<tr>
+<td><strong>Başvuru</strong></td>
+<td>Bir adayın <strong>bir ilana</strong> yaptığı tek gönderim (aday ≠ başvuru ≠ profil)</td>
+<td>Ürün Müdürü</td>
+<td><code>bronze.cv_dosya</code>, <code>gold.aday_yapilandirilmis_profil</code></td>
+</tr>
+<tr>
+<td><strong>Profil (yapılandırılmış)</strong></td>
+<td>Başvurudan çıkarılmış, yasaklı alanlardan arındırılmış ve MDM ile standartlaştırılmış veri</td>
+<td>Veri Sahibi</td>
+<td><code>gold.aday_yapilandirilmis_profil</code></td>
+</tr>
+<tr>
+<td><strong>Uygunluk Skoru</strong></td>
+<td>Profilin ilanın <strong>zorunlu ve tercih edilen niteliklerini karşılama derecesi</strong> (0–100; kriter bazlı döküm + kanıt aralığı). Tıklama/davet tahmini <strong>değildir</strong>; "kişinin değeri" değildir</td>
+<td>Model Sahibi</td>
+<td><code>gold.uygunluk_skoru</code></td>
+</tr>
+<tr>
+<td><strong>Zorunlu / Tercih Edilen Nitelik</strong></td>
+<td>İşverenin ilanda yazdığı, yasaklı vekil içermeyen ölçüt; zorunlu karşılanmazsa skor sınırlanır</td>
+<td>Ürün Müdürü (işveren tanımlar)</td>
+<td><code>ilan.olcut</code></td>
+</tr>
+<tr>
+<td><strong>Mülakat Daveti</strong> vs <strong>Eleme Aksiyonu</strong></td>
+<td>Davet: işverenin adaya mülakat teklifi. Eleme: işverenin adayı süreçten çıkarması. <strong>Sistem hiçbirini yapmaz</strong>; yalnızca işveren kullanıcı yapar ve günlüğe yazılır</td>
+<td>Ürün Müdürü</td>
+<td><code>karar_gunlugu.eylem</code></td>
+</tr>
+<tr>
+<td><strong>Korunan Özellik ve Vekilleri</strong></td>
+<td>Cinsiyet, yaş, etnik köken, din, engel, medeni durum vb. ve bunların vekili olan alanlar (askerlik, mezuniyet yılı, fotoğraf, ad, ilçe…)</td>
+<td>Risk ve Uyum</td>
+<td>Bölüm 7 vekil tablosu</td>
+</tr>
+<tr>
+<td><strong>Standart Okul/İşveren</strong></td>
+<td>MDM'de tekilleştirilmiş kayıt; adın yazılış biçimlerinden bağımsız</td>
+<td>Veri Gözetmeni</td>
+<td><code>mdm.okul</code>, <code>mdm.isveren</code></td>
+</tr>
+<tr>
+<td><strong>Deneyim Süresi</strong></td>
+<td>Çalışma tarihlerinden <strong>türetilen</strong> toplam/ilgili yıl; ham tarih saklanmaz (yaş çıkarımını önler)</td>
+<td>Veri Sahibi</td>
+<td><code>gold…deneyim_yil_toplam</code></td>
+</tr>
+<tr>
+<td><strong>Sıralama Dışı Adaylar</strong></td>
+<td>İlk listede yer almayan adaylar; sistem <strong>değerlendirme sunmaz</strong>, eşit erişimle görünür ("daha düşük uygunluk" <strong>değildir</strong>)</td>
+<td>Ürün Müdürü</td>
+<td><code>karar_gunlugu.liste</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>4.2 Genişletilmiş veri sözleşmesi (8 alan).</strong> Örnek: <code>gold.aday_yapilandirilmis_profil</code> (tam YAML: <code>contracts/aday_yapilandirilmis_profil.yaml</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Sahiplik</td>
+<td>Veri Sahibi: Aday Verisi Alan Sahibi · Gözetmen: Veri Gözetmeni · Emanetçi: Platform Müh. · Model Sahibi: YZ Ürün Lideri</td>
+</tr>
+<tr>
+<td>2. Alan (domain)</td>
+<td>Aday Profili</td>
+</tr>
+<tr>
+<td>3. KPI ilişkisi</td>
+<td>Mülakat davet oranı; aday itiraz kabul oranı (kalite/adillik göstergesi); eşleşme süresi</td>
+</tr>
+<tr>
+<td>4. Kullanım amacı</td>
+<td><strong>İzinli:</strong> ilana uygunluk skoru; kanıt aralıklı özet. <strong>Yasak:</strong> fotoğraf/yaş/cinsiyet/medeni durum/askerlik/uyruk/okul-şirket adı/ilçe/boşluktan skor türetme; işveren verisiyle birleştirme; pazarlama</td>
+</tr>
+<tr>
+<td>5. Erişim seviyesi</td>
+<td>Kişisel veri (takma adlı). Skor Servisi: oku; işveren: yalnızca kendi ilanı (ABAC: <code>ilan_sahibi == kullanıcı_kurumu</code>, <code>amaç == değerlendirme</code>); veri bilimci: maskeli/örneklenmiş; Risk ve Uyum: denetim</td>
+</tr>
+<tr>
+<td>6. Soyağacı</td>
+<td>Kaynaklar: <code>silver.cv_alanlar</code>, MDM tabloları · Dönüşümler: yasaklı alan ayıklama v1.2, MDM standardizasyonu v1.0, deneyim süresi türetme v1.1 · Tüketiciler: <code>gold.uygunluk_skoru</code>, <code>gold.aday_ozeti</code></td>
+</tr>
+<tr>
+<td>7. Kalite SLA</td>
+<td>Tazelik ≤ 15 dk; M1 ≥ %95, M3 ≥ %90, M2 ≥ %97 (Bölüm 3)</td>
+</tr>
+<tr>
+<td>8. YZ kullanım durumu</td>
+<td><strong>İzinli — yüksek riskli YZ girdisi</strong> (Annex III 4(a)); onaylar: Model Sahibi, Risk ve Uyum, Hukuk; model kartı: Bölüm 8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Model sözleşmesi (kısa).</strong> <em>Uygunluk Skoru v0.1</em> — girdi: yalnızca bu sözleşmedeki alanlar + ilan ölçütleri; çıktı: skor 0–100, kriter dökümü, kanıt aralıkları, belirsizlik; garanti: aynı girdi + aynı sürüm = aynı çıktı (deterministik); kısıt: yasaklı alanlar girdide yoktur (M6 = 0).</p>
+<p><strong>4.3 Uçtan uca soyağacı.</strong> Ek-A Diyagram 3, ham dosyadan karara ve geri bildirime kadar akışı gösterir. Soyağacı üç soruya yanıt vermek için tasarlandı:</p>
+<ol>
+<li><strong>"Bu sıralama nasıl çıktı?"</strong> Karar Günlüğü → skor sürümü ve kural seti → gold profil sürümü → silver alanlar → bronze ham dosya → kaynak olay. Her halka sürümlüdür; zaman yolculuğu o günkü tabloyu getirir.</li>
+<li><strong>"Şu kuralı değiştirirsem kimler etkilenir?"</strong> (etki analizi). Örnek: MDM eşleşme kuralı değişirse hangi gold profiller ve hangi skorlar yeniden hesaplanmalı? OpenLineage olaylarıyla kural → tablo → tüketici zinciri sorgulanır.</li>
+<li><strong>"Bu veri buluta gitti mi?"</strong> Özet Servisi her çağrıda PII Guard kapı kararını, kaldırılan/maskelenen tür sayılarını ve LLM/istem sürümünü günlüğe yazar (ham değer yok).</li>
+</ol>
+<p>Katalog (OpenMetadata) sözlüğü, sözleşmeleri, sahipleri ve soyağacını tek yerde gösterir; sözleşmesi olmayan bir tablo gold'a <strong>terfi edemez</strong>.</p>
+<div class="nogo"><p><strong>Yapmayacaklarımız ve nedeni.</strong> Tek bir "aday" kavramıyla hesap/başvuru/profil karıştırmayacağız (yanlış sayım ve yanlış silme). Soyağacını elle çizilen bir resme indirgemeyeceğiz (güncel kalmaz; olay tabanlı). "Uygunluk"u kişinin değeri gibi sunmayacağız.</p></div>
+<div class="assume"><p><strong>Varsayımlarımız.</strong></p>
+<ul>
+<li>OpenMetadata/OpenLineage kullanımı ekibin altyapı tercihine uyar; kurumda başka bir katalog varsa aynı sözleşme alanları orada tutulur.</li>
+<li>Skor ölçeği (0–100), kapsama ağırlıkları ve "zorunlu nitelik karşılanmazsa sınırlama" kuralı işverenle pilotta kalibre edilir; sözlük tanımı sabit kalır, katsayılar değişebilir.</li>
+<li>Sözlük terimlerinin sahipleri (özellikle Başvuru → Ürün Müdürü) Bölüm 5'teki roller atandığında teyit edilir.</li>
+<li>Etki analizi, lakehouse tablo meta verisi ve ayrıştırıcı/dönüşüm kodunun OpenLineage olayı yayımlamasına bağlıdır; ilk sürümde ayrıştırıcı ve MDM adımları için elle olay tanımı gerekebilir.</li>
+</ul></div><h2>Sahiplik ve RACI</h2>
+<p><strong>5.1 Roller.</strong> Roller yeni bir kadro değil, <strong>mevcut unvanlara atanan hesap verebilirliklerdir</strong> (non-invasive yaklaşım: kimin zaten ne yaptığını kayda alırız). Kritik ayrım: <em>modeli yapan</em> (Veri Bilimci) ile <em>hesap veren</em> (Model Sahibi) aynı kişi değildir; itirazı ve olayı <strong>Model Sahibi</strong> karşılar.</p>
+<table>
+<thead>
+<tr>
+<th>Kısa</th>
+<th>Rol</th>
+<th>Atandığı unvan (varsayım)</th>
+<th>Hesap verdiği şey</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VS</td>
+<td>Veri Sahibi</td>
+<td>Aday Verisi Alan Sahibi (iş direktörü)</td>
+<td>Verinin amacı, kalite eşikleri, erişim onayı (denetim deposu hariç)</td>
+</tr>
+<tr>
+<td>VG</td>
+<td>Veri Gözetmeni</td>
+<td>Veri Kalitesi / Katalog sorumlusu</td>
+<td>Sözlük, kalite ölçümü, sözleşme bakımı</td>
+</tr>
+<tr>
+<td>EM</td>
+<td>Emanetçi</td>
+<td>Platform Mühendisliği lideri</td>
+<td>Depolama, yedek, erişim altyapısı, işletim</td>
+</tr>
+<tr>
+<td>MS</td>
+<td>Model Sahibi</td>
+<td>YZ Ürün Lideri (<strong>Ürün Müdürü değil</strong>)</td>
+<td>Skor/özet davranışı, yayın kapıları, kill switch, itiraz yanıtı</td>
+</tr>
+<tr>
+<td>VB</td>
+<td>ML/Veri Bilimci</td>
+<td>Veri bilimci ekibi</td>
+<td>Modeli/kuralı geliştirmek, ölçümü üretmek</td>
+</tr>
+<tr>
+<td>RU</td>
+<td>Risk ve Uyum</td>
+<td>KVKK/Uyum sorumlusu (bağımsız hat)</td>
+<td>Adillik, gizlilik denetimi, olay yönetimi</td>
+</tr>
+<tr>
+<td>HK</td>
+<td>Hukuk</td>
+<td>Şirket hukuk müşaviri</td>
+<td>Hukuki dayanak, sözleşmeler, bildirim</td>
+</tr>
+<tr>
+<td>ÜM</td>
+<td>Ürün Müdürü</td>
+<td>Akıllı Ön Eleme ürün müdürü</td>
+<td>Ürün kapsamı, takvim, arayüz, ilan linter kuralları</td>
+</tr>
+<tr>
+<td>AD</td>
+<td>Aday Destek Lideri</td>
+<td>Müşteri/aday destek</td>
+<td>İtiraz inceleme süreci ve süresi</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5.2 RACI matrisi.</strong> R: yapar · <strong>A: hesap verir (satır başına tam bir tane)</strong> · C: danışılır · I: bilgilendirilir · A/R: aynı kişi hem yapar hem hesap verir.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Faaliyet</th>
+<th>VS</th>
+<th>VG</th>
+<th>EM</th>
+<th>MS</th>
+<th>VB</th>
+<th>RU</th>
+<th>HK</th>
+<th>ÜM</th>
+<th>AD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Kalite eşiklerini belirleme</td>
+<td><strong>A/R</strong></td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>–</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Etiket/hedef tanımını değiştirme</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td><strong>A</strong></td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Skor/özet sürümünü yayına alma (go-live)</td>
+<td>C</td>
+<td>I</td>
+<td>R</td>
+<td><strong>A</strong></td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Adillik ölçümü ve haftalık raporlama</td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>R</td>
+<td><strong>A</strong></td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kill switch / geri çekme kararı</td>
+<td>I</td>
+<td>I</td>
+<td>R</td>
+<td><strong>A/R</strong></td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Aday itirazını inceleme ve yanıtlama</td>
+<td>I</td>
+<td>I</td>
+<td>–</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td><strong>A/R</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>KVKK aydınlatma metni ve hukuki dayanak</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+<td>R</td>
+<td><strong>A</strong></td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Bulut LLM sözleşmesi (DPA, saklama, aktarım)</td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>R</td>
+<td><strong>A</strong></td>
+<td>I</td>
+<td>–</td>
+</tr>
+<tr>
+<td>9</td>
+<td>PII Guard kuralları ve kanarya testleri</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td>R</td>
+<td><strong>A</strong></td>
+<td>I</td>
+<td>I</td>
+<td>–</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Sızıntı/ayrımcılık olayı yönetimi ve bildirim</td>
+<td>C</td>
+<td>C</td>
+<td>R</td>
+<td>R</td>
+<td>C</td>
+<td><strong>A</strong></td>
+<td>R</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>11</td>
+<td>İlan linter kuralları</td>
+<td>I</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td><strong>A</strong></td>
+<td>I</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5.3 Öngörülen çatışmalar ve çözümleri.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Çatışma</th>
+<th>Neden doğar</th>
+<th>Çözüm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Takvim vs yayın kapıları</strong> (ÜM ↔ MS/RU)</td>
+<td>3 aylık teslim baskısı; kapılar zaman alır</td>
+<td>Go/no-go yetkisi <strong>MS'de</strong> (satır 3); ÜM danışılır, veto edemez. Kapılar ve süreleri baştan takvime yazılır. Anlaşmazlık: Risk Komitesi'ne (Genel Müdür/CTO) yükseltme, 48 saat</td>
+</tr>
+<tr>
+<td><strong>Hız vs kill switch</strong> (ÜM ↔ MS)</td>
+<td>Alarmda ürün durdurma maliyeti</td>
+<td>Karar MS'de (satır 5); ÜM yalnızca bilgilendirilir. Zarif geri dönüş: nötr sıralamaya (başvuru tarihi) düşülür, işveren akışı kesilmez</td>
+</tr>
+<tr>
+<td><strong>Yapan = hesap veren olmasın</strong> (VB ↔ MS)</td>
+<td>Modelin sahibi, doğrulamayı kendi yapmak ister</td>
+<td>Ölçümü VB üretir, <strong>adillik raporunu RU onaylar</strong> (satır 4); itirazı MS karşılar</td>
+</tr>
+<tr>
+<td><strong>Hassas veriye erişim</strong> (VS ↔ RU)</td>
+<td>VS veri sahibi olsa da denetim deposu risk verisidir</td>
+<td>Denetim deposu erişimi yalnızca RU onayıyla (VS bu depoda onay yetkisi taşımaz)</td>
+</tr>
+<tr>
+<td><strong>İşveren talebi vs hukuk</strong> (ÜM/satış ↔ HK)</td>
+<td>İşverenler kendi verisini eklemek ister</td>
+<td>v1 dışı; HK dayanak sağlamadan roadmap'e girmez (satır 7, 8)</td>
+</tr>
+<tr>
+<td><strong>İtiraz yükü</strong> (AD)</td>
+<td>İtiraz hacmi öngörülemez</td>
+<td>AD'nin süre taahhüdü: ilk yanıt ≤ 5 iş günü; hacim eşik aşarsa MS'e bilgi (kural/ölçüt sorunu sinyali)</td>
+</tr>
+<tr>
+<td><strong>RU'nun bağımsızlığı</strong></td>
+<td>RU ürün hattına bağlıysa baskı altında kalır</td>
+<td>RU raporlama hattı ürün organizasyonundan bağımsız (Risk Komitesi)</td>
+</tr>
+</tbody>
+</table>
+<div class="nogo"><p><strong>Yapmayacaklarımız ve nedeni.</strong> Hiçbir satırda iki "A" koymayacağız (iki hesap verici = hesap veren yok). "Herkes sorumlu" demeyeceğiz. Model Sahibi'ni, yayın tarihinden sorumlu Ürün Müdürü yapmayacağız (çıkar çatışması). Risk ve Uyum'u ürün hattına bağlamayacağız.</p></div>
+<div class="assume"><p><strong>Varsayımlarımız.</strong></p>
+<ul>
+<li>Unvanlar bu şirkette var veya kolayca atanabilir; yoksa en az VS, MS, RU ve AD rolleri <strong>kişi adıyla</strong> atanmadan yayın yapılmaz.</li>
+<li>İlk yanıt süresi (5 iş günü) ve yükseltme süresi (48 saat) hedeftir; Hukuk ve AD kapasitesiyle teyit edilir.</li>
+<li>Risk Komitesi'nin (Genel Müdür/CTO) gerçekte toplanabildiği varsayılır; toplanamıyorsa yükseltme yolu belirsiz kalır ve bu bir açık risktir.</li>
+<li>Tek kişi birden fazla rolü üstlenebilir (küçük ekipte), ancak <strong>aynı satırda hem MS hem ÜM</strong> olamaz.</li>
+</ul></div><h2>Gizlilik, güvenlik ve KVKK</h2>
+<p><strong>6.1 Sınıflandırma ve karar.</strong> Özel nitelikli veri (KVKK md. 6) ile "ayrımcılık riski taşıyan" veri aynı şey değildir; ikincisi hukuken özel nitelikli sayılmasa da skorda kullanılması yasaklı vekil sorunudur (Bölüm 7).</p>
+<table>
+<thead>
+<tr>
+<th>Veri</th>
+<th>Sınıf</th>
+<th>Karar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ad-soyad, telefon, e-posta, adres, TC kimlik no, IBAN, profil URL'si</td>
+<td>Kişisel veri (doğrudan tanımlayıcı)</td>
+<td>LLM'e giderken <strong>maskelenir</strong>; analizde takma ad</td>
+</tr>
+<tr>
+<td>Fotoğraf</td>
+<td>Kişisel veri (yüz tanıma yapılırsa biyometrik = özel nitelikli; <strong>yapmıyoruz</strong>)</td>
+<td>Skorda kullanılmaz; LLM'e gitmez; saklama yalnızca bronze</td>
+</tr>
+<tr>
+<td>Doğum tarihi, yaş, cinsiyet, medeni durum, askerlik, uyruk</td>
+<td>Kişisel veri, <strong>dolaylı hassas</strong></td>
+<td>Gold'a girmez; LLM'e giderken <strong>kaldırılır</strong>; yetişkin bayrağı yeterli</td>
+</tr>
+<tr>
+<td>Engel durumu, sağlık, kan grubu</td>
+<td><strong>Özel nitelikli</strong> (sağlık)</td>
+<td>Toplanmaz; CV'de bulunursa LLM'e giderken kaldırılır, olay günlüğü</td>
+</tr>
+<tr>
+<td>Din/mezhep, dernek-sendika üyeliği, etnik köken, siyasi görüş</td>
+<td><strong>Özel nitelikli</strong></td>
+<td>Toplanmaz; CV'de bulunursa kaldırılır</td>
+</tr>
+<tr>
+<td>Gönüllü beyan (cinsiyet, yaş bandı, bölge)</td>
+<td>Kişisel veri, D</td>
+<td>Yalnızca denetim deposu; açık rıza; etnik köken/din/sağlık sorulmaz</td>
+</tr>
+<tr>
+<td>Okul/şirket adı, deneyim, beceri</td>
+<td>Kişisel veri (iş bilgisi)</td>
+<td>Skorda yalnızca standartlaşmış beceri/süre; okul/şirket adı özniteliği değil</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6.2 Maskeleme, takma adlandırma, anonimleştirme.</strong> Üçü farklı garanti verir; karıştırılması en sık hatadır.</p>
+<table>
+<thead>
+<tr>
+<th>Yöntem</th>
+<th>Ne yapar</th>
+<th>Hâlâ kişisel veri mi?</th>
+<th>Nerede kullanıyoruz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Maskeleme/kaldırma</strong> (<code>[TELEFON]</code>, <code>[KALDIRILDI]</code>)</td>
+<td>Değeri metinden çıkarır</td>
+<td>Kaynak veri duruyor → evet; çıkan metin <strong>tanımlayıcısızdır ama dolaylı tanımlama kalabilir</strong></td>
+<td>Buluta giden her metin (PII Guard)</td>
+</tr>
+<tr>
+<td><strong>Takma adlandırma</strong> (HMAC)</td>
+<td>Kimliği tutarlı anahtara çevirir; anahtar ayrı saklanır</td>
+<td><strong>Evet</strong>, anahtarla geri bağlanabilir</td>
+<td>Gold profil, karar günlüğü, tıklama verisi</td>
+</tr>
+<tr>
+<td><strong>Anonimleştirme</strong> (k-anonimlik ≥ 30; küçük hücre bastırma)</td>
+<td>Bireyin geri tanımlanmasını makul çabayla imkânsız kılar</td>
+<td>Başarılıysa <strong>hayır</strong></td>
+<td>Adillik raporları, dış paylaşım</td>
+</tr>
+</tbody>
+</table>
+<p><em>Uyarı:</em> CV serbest metni anonimleştirilmesi en zor veridir (okul + yıl + şirket birleşimi kişiyi tek başına tanımlayabilir). Bu yüzden LLM'e giden metin "anonim" değil, <strong>"maskeli kişisel veri"</strong> olarak ele alınır ve sözleşme/aktarım yükümlülükleri (6.4) yürürlükte kalır. Diferansiyel gizlilik v1 kapsamında değildir.</p>
+<p><strong>6.3 Erişim modeli (RBAC + ABAC, en az yetki).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Rol \ Katman</th>
+<th>Bronze</th>
+<th>Silver</th>
+<th>Gold</th>
+<th>Denetim deposu</th>
+<th>Karar günlüğü</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Emanetçi (servis hesabı)</td>
+<td>oku/yaz</td>
+<td>oku/yaz</td>
+<td>oku/yaz</td>
+<td>–</td>
+<td>yaz</td>
+</tr>
+<tr>
+<td>Veri bilimci</td>
+<td>–</td>
+<td><strong>maskeli</strong> görünüm</td>
+<td>örneklenmiş</td>
+<td>–</td>
+<td>agrega</td>
+</tr>
+<tr>
+<td>Skor/Özet servisi</td>
+<td>–</td>
+<td>–</td>
+<td>oku</td>
+<td>–</td>
+<td>yaz</td>
+</tr>
+<tr>
+<td>İşveren kullanıcı</td>
+<td>–</td>
+<td>–</td>
+<td><strong>yalnızca kendi ilanı</strong> (ABAC)</td>
+<td>–</td>
+<td>kendi ilanının listesi</td>
+</tr>
+<tr>
+<td>Risk ve Uyum</td>
+<td>–</td>
+<td>–</td>
+<td>denetim</td>
+<td><strong>oku (agrega)</strong></td>
+<td>oku</td>
+</tr>
+</tbody>
+</table>
+<p>ABAC koşulları: <code>ilan_sahibi == kullanıcı_kurumu</code>, <code>amaç == değerlendirme</code>, <code>oturum_zamanı</code> sınırı, yüksek hacimli dışa aktarmada ek onay. Erişim istekleri ve onaylar günlüğe yazılır.</p>
+<p><strong>6.4 Hukuki dayanak ve aktarım.</strong> (Hukuk teyidi gerekir.) Başvuruların işlenmesi: sözleşmenin kurulması/ifası ve hukuki yükümlülük (md. 5/2); YZ ile sıralama ve özet için ek <strong>aydınlatma</strong> (md. 10) ve gerekiyorsa meşru menfaat dengesi. Gönüllü beyan: <strong>açık rıza</strong>, ayrı ekranda, geri alınabilir, reddetmenin sonucu yok. Özel nitelikli veri: <strong>toplamıyoruz</strong>; bir CV'de rastlanırsa işleme dışı bırakılır (AI Act'ta yanlılık tespiti için özel nitelikli veri işleme istisnası, Dijital Omnibus ile md. 10(5)'ten çıkarılıp yeni <strong>md. 4a</strong>'ya taşınmıştır; şartları sıkıdır: kesinlikle gerekli olma, anonim/sentetik veriyle yapılamama, takma ad ve sıkı erişim, üçüncü taraflara aktarmama, yanlılık giderilince veya saklama süresi bitince silme. İhtiyaç duymadığımız için kullanmıyoruz; gönüllü beyan alanları KVKK md. 6 anlamında özel nitelikli veri değildir). Bulut LLM: veri işleyen; DPA, sıfır saklama, eğitimde kullanmama, alt işleyen listesi şartı; <strong>yurt dışına aktarım</strong> md. 9 (7499 sayılı Kanun'la, RG 12.03.2024, yeni rejim: yeterlilik kararı veya uygun güvenceler — standart sözleşme, bağlayıcı şirket kuralları, taahhütname; standart sözleşmede Kurum'a 5 iş günü içinde bildirim; KVKK'nın resmî sayfalarına göre) — <em>uygulanacak yöntem ve sözleşme metni Hukuk tarafından belirlenmeli</em>. Bunlar sağlanmadan üretime çıkış yok (RACI satır 7–8).</p>
+<p><strong>6.5 Aydınlatma metninde cevaplanacak sorular.</strong> (1) Verimi kim işliyor ve kime ulaşırım? (2) Hangi verilerim, hangi kaynaktan? (3) Ne amaçla — özellikle <strong>yapay zekayla sıralama ve özet</strong> için mi? (4) Hukuki sebep nedir; gönüllü beyan zorunlu mu? (5) Verim kimlere, <strong>hangi ülkeye</strong> (bulut LLM) aktarılıyor, neyi göndermiyorsunuz? (6) Ne kadar saklanıyor? (7) Sıralama sonucuna nasıl <strong>itiraz</strong> ederim, kim bakar, ne kadar sürer (md. 11/g; AI Act md. 26(11), 86)? (8) Haklarım (erişim, düzeltme, silme) ve başvuru yolu nedir?</p>
+<p><strong>6.6 Güvenlik ve olay.</strong> Aktarımda ve beklemede şifreleme; anahtarlar gizli yönetiminde (kodda değil); değiştirilemez erişim günlüğü; bulut istemcisi için istek başına kapı kararı. <strong>İhlal bildirimi:</strong> kişisel veri ihlalinde veri sorumlusu en kısa sürede ve Kurul kararı uyarınca <strong>72 saat içinde</strong> Kurul'a, gerektiğinde ilgili kişiye bildirir (md. 12/5); AI Act md. 73 <em>ciddi olay</em> (temel hakların ihlali dahil) bildirimi ayrı bir yoldur (RACI satır 10; Bölüm 8 olay planı).</p>
+<p><strong>6.7 Çalışan bileşen: PII Guard (<code>pii_guard/</code>).</strong> Bölüm 6'nın teknik kontrolü kodla çalışır: kişisel veriyi maskeler, özel/dolaylı hassas alanı kaldırır, temizlenen metni yeniden tarar; kalıntı varsa <strong>BLOCK</strong> verir (ADR-0003). Sentetik, taze test kümesinde (600 CV) tür-duyarlı <strong>precision 1,000, recall 0,997</strong>; doğrudan tanımlayıcılarda harf-rakam ağırlıklı <strong>sızıntı %0,29</strong>; kaçıranların tamamı serbest metinde, sözlük dışı ve ipucu sözcüğü olmayan adlardır. Yalnızca ad sözlüğü kullanan taban çizgisinde ad sızıntısı <strong>%83</strong> ve Türkçe dışı kökenli adlarda recall <strong>0,00</strong>: <em>tek kaynaklı tespit, eşit olmayan korumadır</em>; çok kaynaklı tasarım bu yüzden seçildi. <strong>Bu sayılar iyimserdir</strong> (veri ve kurallar aynı ekipten, biçimler gerçek CV'lerden düzenli); üretimden önce gerçek örneklemle yeniden ölçülmelidir. <strong>Dürüst sonuç:</strong> M5 eşiği (0) mevcut tespitle sentetik veride bile karşılanmıyor; kalıntı denetimi (BLOCK) yalnızca e-posta/telefon/TC/IBAN'ı yakalar, serbest metindeki ad geçebilir. Yayın öncesi ya tespit iyileştirilir (ad sözlüğü genişletme, v2'de makine öğrenmeli tespit) ya da Risk ve Uyum + Hukuk kalan riski <strong>yazılı</strong> kabul eder; bu bir yayın kapısıdır. Bilinen kör noktalar testlerde <code>expectedFailure</code> olarak belgelenmiştir.</p>
+<div class="nogo"><p><strong>Yapmayacaklarımız ve nedeni.</strong> Yüz tanıma/biyometrik analiz yapmayacağız (özel nitelikli, gereksiz). Özel nitelikli veri toplamayacağız. Maskelenmiş metni "anonim" diye adlandırmayacağız. Aday verisini LLM sağlayıcısının model eğitiminde kullanmasına izin vermeyeceğiz. Anahtarları koda gömmeyeceğiz.</p></div>
+<div class="assume"><p><strong>Varsayımlarımız.</strong></p>
+<ul>
+<li>Hukuk, md. 5/2 dayanaklarını ve gönüllü beyan için açık rızayı onaylar; onay yoksa denetim deposu açılmaz (adillik izleme <strong>kısıtlanır</strong>, bu kabul edilen bir risktir).</li>
+<li>LLM sağlayıcısı sıfır saklama ve eğitimde kullanmama taahhüdü verebilir; veremezse şirket içi (on-prem) model değerlendirilir (ADR-0003).</li>
+<li>Kurul'un 72 saatlik ihlal bildirimi uygulaması (2019/10 sayılı karar) KVKK'nın resmî sitesindeki duyuruda yer almaktadır; 7499 sayılı Kanun md. 9'u değiştirmiştir, md. 12/5 ve 72 saatlik uygulama için değişiklik bulunamamıştır; yine de yayın öncesi Hukuk teyit eder.</li>
+<li>KVKK md. 6 ve md. 9'daki 2024 değişiklikleri bu dosyada yalnızca çerçeve düzeyinde ele alınmıştır; tam metin Hukuk tarafından uygulanır.</li>
+<li>Takma ad anahtarı bir gizli yönetim servisinde tutulur ve rotasyonu vardır.</li>
+</ul></div><h2>Eğitim verisi, etiketleme ve yanlılık</h2>
+<p><strong>7.1 Etiket nedir ve nasıl yanlış olur?</strong> Taslak etiket "işveren bu adaya tıkladı/davet etti"dir; bizim etiketimiz <strong>ilana uygunluk skorudur</strong>: işverenin yazdığı zorunlu/tercih edilen niteliklerin profil tarafından karşılanma derecesi (ADR-0002). Fark kritiktir: model <em>neyi</em> tahmin ediyorsa onu öğrenir; tıklamayı tahmin eden model "uygun adayı" değil "geçmişte tıklanan adayı" öğrenir.</p>
+<table>
+<thead>
+<tr>
+<th>Etiket hatası (tıklama etiketi)</th>
+<th>Örnek</th>
+<th>Etki</th>
+<th>Önlem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geçmiş işveren yanlılığı</td>
+<td>Aynı beceride kadın adaylara daha az tıklama</td>
+<td>Model yanlılığı "öğrenir" ve ölçekler</td>
+<td>Tıklama hedef değil; yalnızca izleme</td>
+</tr>
+<tr>
+<td>Konum/geri besleme etkisi</td>
+<td>Yalnızca üstteki 50 aday görünür → tıklanır</td>
+<td>Sıralama kendini doğrular</td>
+<td>Kör ilk görünüm, "Sıralama Dışı" listesi, gölge mod</td>
+</tr>
+<tr>
+<td>Belirsiz negatif</td>
+<td>Tıklamadı = elendi mi, görmedi mi?</td>
+<td>Gürültülü/sansürlü etiket</td>
+<td>Etiket olarak kullanılmaz</td>
+</tr>
+<tr>
+<td>İşveren heterojenliği</td>
+<td>İşveren A katı, B gevşek</td>
+<td>Ortalama davranış hiçbirini temsil etmez</td>
+<td>Ölçüt işveren bazlı ve açık</td>
+</tr>
+<tr>
+<td>İlan dili</td>
+<td>"Genç ve dinamik" ölçütü</td>
+<td>Yaş ayrımcılığı etikete gömülür</td>
+<td>İlan linter'ı</td>
+</tr>
+<tr>
+<td><strong>Bizim etiketimizin hataları</strong></td>
+<td>Ölçüt yanlış yazılmış; ayrıştırma hatası; zorunlu/tercih ayrımı belirsiz</td>
+<td>Yanlış sıralama</td>
+<td>Bağımsız <strong>kör panel altın küme</strong> (cinsiyet/yaş/ad gizli), κ ≥ 0,70; kriter bazlı kanıt aralığı; M2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>7.2 Temsil ve örnekleme.</strong> (i) 4 M CV sektör, bölge ve dil bakımından dengesizdir; İngilizce CV, yurtdışı eğitim, engelli aday, kariyer arası verenler az temsil edilebilir → altın küme <strong>tabakalı</strong> örneklenir. (ii) Gönüllü beyan <strong>seçilim yanlılığına</strong> açıktır (beyan edenler temsilî olmayabilir): raporlarda yanıt oranı ve belirsizlik verilir. (iii) Kesişimsel gruplar (örn. 45+ kadın) tekil kırılımlardan farklı sonuç verebilir; her hücrede n ≥ 30 şartıyla raporlanır, daha küçükler bastırılır ve "ölçülemedi" yazılır. (iv) Gruplar yalnızca <strong>ölçüm içindir</strong>; kişi hakkında çıkarım (tahmini cinsiyet/köken) yapılmaz.</p>
+<p><strong>7.3 Vekil değişkenler.</strong> "Cinsiyet sütununu silmek" adalet değildir: aynı bilgiyi taşıyan alanlar kalır.</p>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Neyin vekili</th>
+<th>Karar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Askerlik durumu</td>
+<td>Cinsiyet (erkek)</td>
+<td><strong>Kullanma</strong>; LLM'e giderken kaldır</td>
+</tr>
+<tr>
+<td>Mezuniyet yılı / doğum tarihi</td>
+<td>Yaş</td>
+<td><strong>Kullanma</strong>; yalnızca <em>deneyim süresi</em> ve yetişkin bayrağı</td>
+</tr>
+<tr>
+<td>Fotoğraf</td>
+<td>Cinsiyet, yaş, köken, engel</td>
+<td><strong>Kullanma, saklama dışı</strong></td>
+</tr>
+<tr>
+<td>Ad-soyad</td>
+<td>Cinsiyet, etnik köken</td>
+<td>Maskele; ilk görünüm kör</td>
+</tr>
+<tr>
+<td>Okul adı/kademesi</td>
+<td>Sosyoekonomik durum</td>
+<td>Skor özniteliği değil; yalnızca MDM/doğrulama</td>
+</tr>
+<tr>
+<td>İlçe/adres</td>
+<td>Sosyoekonomik durum, köken</td>
+<td>Kullanma</td>
+</tr>
+<tr>
+<td>Kariyer boşluğu</td>
+<td>Cinsiyet (bakım), sağlık</td>
+<td><strong>Kullanma</strong>; eksik = "bilinmiyor"</td>
+</tr>
+<tr>
+<td>Platform davranışı (saat, cihaz, hız)</td>
+<td>Sosyoekonomik, yaş</td>
+<td><strong>Kullanma</strong></td>
+</tr>
+<tr>
+<td>İlan: "genç ve dinamik", "askerliğini tamamlamış"</td>
+<td>Yaş, cinsiyet</td>
+<td>Linter ile kaynakta engelle</td>
+</tr>
+</tbody>
+</table>
+<p><strong>7.4 Adillik metriği seçimi.</strong> Tüm adillik tanımları aynı anda sağlanamaz (temel oranlar farklıysa demografik eşitlik, eşitlenmiş olasılık ve kalibrasyon çelişir). Bağlama göre seçtik: ürünün zararı, <strong>nitelikli bir adayın listeye girememesi</strong>dir. Bu nedenle ana metrik <strong>fırsat eşitliği</strong>: gerçekten nitelikli adaylar (altın kümede) için ilk-N'ye girme oranının gruplar arası farkı (alarm: |fark| &gt; 0,05). Tamamlayıcı metrik <strong>dengesiz etki oranı</strong> (en düşük/en yüksek seçilme oranı; "4/5 kuralı" gibi eşik: alarm &lt; 0,80), çünkü altın küme gecikmeli ve küçükken izlenebilir tek göstergedir. Gerekçe: yalnızca demografik eşitlik, gruplar arasında gerçek nitelik farkı varsa yanıltabilir; yalnızca fırsat eşitliği ise altın kümeye bağımlıdır. Hepsi <strong>kesişimsel</strong> (cinsiyet × yaş bandı) ve <strong>n ≥ 30</strong> koşuluyla raporlanır; belirsizlik aralığıyla birlikte sunulur. Skor, hukuki "ayrımcılık yok" garantisi değil, <strong>izlenebilir bir risk göstergesidir</strong>.</p>
+<p><strong>7.5 Simülasyon: tıklama etiketi mi, ölçüt skoru mu?</strong> (<code>tools/fairness_demo.py</code>, sentetik; gruplar arasında gerçek beceri farkı <strong>yoktur</strong>; geçmiş işveren yanlılığı bilerek enjekte edildi: kadınlara −0,7, 45+ yaşa −0,9 logit.) Naif model cinsiyet/yaş sütunu <strong>olmadan</strong>, yalnızca vekillerle (askerlik beyanı, mezuniyet bandı, kariyer boşluğu, okul kademesi) eğitildi.</p>
+<table>
+<thead>
+<tr>
+<th>Sıralayıcı (ilk 50 / 1000 başvuru)</th>
+<th>Kadın</th>
+<th>Erkek</th>
+<th>DI cinsiyet</th>
+<th>DI yaş</th>
+<th>Fırsat eşitliği farkı (K−E)</th>
+<th>Kesişimsel min/max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · tıklamayla eğitilmiş (naif)</td>
+<td>0,021</td>
+<td>0,080</td>
+<td><strong>0,26</strong></td>
+<td><strong>0,16</strong></td>
+<td>−0,27</td>
+<td>0,04</td>
+</tr>
+<tr>
+<td>B · ölçüt tabanlı skor</td>
+<td>0,049</td>
+<td>0,051</td>
+<td><strong>0,94</strong></td>
+<td><strong>0,97</strong></td>
+<td>−0,00</td>
+<td>0,86</td>
+</tr>
+<tr>
+<td>Referans · gerçek beceri (gözlenemez)</td>
+<td>0,050</td>
+<td>0,050</td>
+<td>1,01</td>
+<td>0,95</td>
+<td>+0,02</td>
+<td>0,89</td>
+</tr>
+</tbody>
+</table>
+<p><em>Okuma:</em> (1) Yanlılık, korunan sütun olmadan da vekiller üzerinden sızar (askerlik beyanı katsayısı +0,54, 45+ mezuniyet −0,79). (2) Ölçüt tabanlı skor gerçek beceriyle sıralamaya yakın sonuç verir. (3) <em>Geri besleme turlarında</em> (yeniden eğitim yalnızca gösterilenlerin tıklamasıyla) DI cinsiyet 0,31 → 0,25, DI yaş 0,15 → 0,22: bu kaba kurguda yanlılık <strong>büyümedi ama düzelmedi</strong>, seviye korundu; "kendi kendini düzeltir" iddiası desteklenmez. (4) Bu bir <strong>mekanizma gösterimidir</strong>: yanlılık büyüklüğü, vekil mükemmelliği (askerlik beyanı erkeklerin %85'inde) ve tek tohum tahmindir; gerçek veriyle değil, <strong>yönle</strong> ilgilidir.</p>
+<p><strong>7.6 Önlemler.</strong> İlan linter'ı; ölçüt tabanlı skor; yasaklı vekil denetimi (M6); kör ilk görünüm; bağımsız altın küme ve kör panel; işveren geçersiz kılma analizi (belirli bir gruba karşı sistematik mi?); kesişimsel raporlama; <strong>yeniden eğitim/kural değişikliği kapısı:</strong> adillik testi geçmeden ve yeni model kartı onaylanmadan yayın yok. Yanlılık bulunursa: önce kaynak (ilan, ölçüt, vekil), sonra skor; "sonradan eşitleme" son çaredir.</p>
+<div class="nogo"><p><strong>Yapmayacaklarımız ve nedeni.</strong> Tıklamayla eğitmeyeceğiz (yanlılığı öğrenir). Adaleti tek bir sayıya indirgemeyeceğiz (çelişen tanımlar). Aday hakkında cinsiyet/köken <strong>tahmin etmeyeceğiz</strong> (denetim, ayrı bir gizlilik ihlaline dönüşür). Sütunu silip "tarafsız" demeyeceğiz. Küçük gruplarda rakam uydurmayacağız (n &lt; 30 bastırılır).</p></div>
+<div class="assume"><p><strong>Varsayımlarımız.</strong></p>
+<ul>
+<li>İşverenlerin ilanları linter'dan geçirmeyi kabul edeceği varsayılır; kabul etmezse ilan yayınlanmaz (ticari risk, bilinçli tercih).</li>
+<li>Bağımsız kör panelin kurulabilmesi için Risk ve Uyum bütçesi ve gönüllü İK uzmanı panelidir; panel yoksa DI/fırsat eşitliği metrikleri altın küme olmadan yalnızca DI ile izlenir ve bu <strong>zayıf bir garantidir</strong>.</li>
+<li>Gönüllü beyan oranı yeterli olur (≥ ~%30 varsayımı); düşükse grup bazlı ölçümler geniş belirsizlik taşır ve raporlarda öyle yazılır.</li>
+<li>Simülasyondaki sayılar (−0,7/−0,9 logit, %85 vekil) gerçek işveren davranışı hakkında <strong>kanıt değildir</strong>.</li>
+</ul></div><h2>Model kartı, açıklanabilirlik ve izleme</h2>
+<p><strong>8.1 Model kartı (v0.1 — tasarım aşaması).</strong> <em>Mitchell vd. (2019) çerçevesi. Bu sürümde "hedef" sütunu tasarım eşiğidir; yalnızca "sentetik ölçüm" sütunu gerçekten ölçülmüştür. Üretim verisi üzerinde ölçüm yoktur.</em></p>
+<div class="mcard">
+<table>
+<thead>
+<tr>
+<th>Bölüm</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model ayrıntıları</strong></td>
+<td><em>Uygunluk Skoru v0.1</em> (deterministik, kural tabanlı ölçüt kapsaması) + <em>Özet Servisi</em> (bulut LLM; sağlayıcı ve sürüm sözleşmede sabitlenir). Sahip: Model Sahibi (YZ Ürün Lideri). Öğrenen bileşen <strong>yoktur</strong>; v2'de öğrenilmiş sıralayıcı ayrı model kartı ve onay gerektirir</td>
+</tr>
+<tr>
+<td><strong>Amaçlanan kullanım</strong></td>
+<td>İşveren İK uzmanının, kendi ilan ölçütlerine göre başvuruları incelemesine <strong>yardımcı öneri</strong>. Kullanıcı: işveren İK. Etkilenen: adaylar</td>
+</tr>
+<tr>
+<td><strong>Kullanım dışı</strong></td>
+<td>Otomatik red/eşik altı eleme; kişilik, "potansiyel" veya değer tahmini; ilan dışı amaç (terfi, işten çıkarma, ücret); işverenin korunan özelliğe dayalı ölçüt koyması</td>
+</tr>
+<tr>
+<td><strong>Girdiler / çıktılar</strong></td>
+<td>Girdi: yalnızca <code>gold.aday_yapilandirilmis_profil</code> + ilan ölçütleri. Çıktı: skor 0–100, kriter dökümü, kanıt aralıkları, belirsizlik aralığı, kanıta dayalı ≤ 5 cümlelik özet ("YZ üretimi" etiketli)</td>
+</tr>
+<tr>
+<td><strong>Faktörler (kırılımlar)</strong></td>
+<td>Cinsiyet, yaş bandı, bölge (gönüllü beyan; yalnızca denetim); dosya biçimi, dil, yurtiçi/yurtdışı eğitim; cinsiyet × yaş bandı kesişimi</td>
+</tr>
+<tr>
+<td><strong>Eğitim/değerlendirme verisi</strong></td>
+<td>Eğitim verisi yok (kural tabanlı). Değerlendirme: bağımsız kör panel altın küme (<strong>henüz oluşturulmadı</strong>); sentetik simülasyon ve sentetik CV'ler (<code>tools/</code>)</td>
+</tr>
+<tr>
+<td><strong>Metrikler</strong></td>
+<td><strong>Hedef → sentetik ölçüm:</strong> DI cinsiyet ≥ 0,80 → 0,94 · DI yaş ≥ 0,80 → 0,97 · fırsat eşitliği farkı ≤ 0,05 → −0,00 · kesişimsel min/max ≥ 0,80 → 0,86 · altın kümeyle panel uyumu κ ≥ 0,70 → <em>ölçülmedi</em> · buluta giden doğrudan tanımlayıcı sızıntısı <strong>0 → %0,29 (hedef karşılanmıyor; aşağıya bakınız)</strong></td>
+</tr>
+<tr>
+<td><strong>Etik değerlendirmeler</strong></td>
+<td>AI Act Annex III 4(a) yüksek risk; yasaklı vekil alanlar girdide yok (M6 = 0); özel nitelikli veri toplanmaz; insan gözetimi (ADR-0004); aday itiraz yolu; sıralama kimseyi otomatik elemez</td>
+</tr>
+<tr>
+<td><strong>Uyarılar ve sınırlılıklar</strong></td>
+<td>Skor ilan ölçütü kalitesine bağlı. <strong>Özet, skorun gerekçesi değildir</strong> (gerekçe kriter dökümüdür). Türkçe/İngilizce dışı ve görsel ağırlıklı CV'lerde ayrıştırma zayıf. Gönüllü beyan seçilim yanlılığı taşır. Sentetik sonuçlar mekanizmayı gösterir. <strong>Kalıntı gizlilik riski:</strong> PII Guard kalıntı denetimi (BLOCK) yalnızca e-posta/telefon/TC/IBAN'ı kapsar; sözlük dışı, bağlamsız ve serbest metindeki <strong>ad bilgisi sızabilir</strong>. Kabul edilebilirliği Risk ve Uyum + Hukuk onaylar; gerçek örneklemle ölçülmeden yayın yok</td>
+</tr>
+<tr>
+<td><strong>Öneriler / izleme</strong></td>
+<td>Kademeli yayın (gölge → pilot → genel); haftalık adillik ve kanarya raporu; itiraz kanalı: aday portalı; iletişim: Model Sahibi</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>8.2 Açıklama düzeyleri.</strong> "Açıklama", herkese aynı şey değildir; her düzey farklı bir soruyu yanıtlar.</p>
+<table>
+<thead>
+<tr>
+<th>Düzey</th>
+<th>Soru</th>
+<th>İçerik ve biçim</th>
+<th>Sınır</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>İşveren</strong></td>
+<td>"Bu aday neden bu sırada?"</td>
+<td>Kriter bazlı döküm (zorunlu/tercih; karşılandı/karşılanmadı/bilinmiyor), her kriter için CV'deki kanıt aralığı, belirsizlik aralığı. Özet yanında "YZ üretimi, gerekçe değildir" notu</td>
+<td>Skor öneridir; geçersiz kılınabilir</td>
+</tr>
+<tr>
+<td><strong>Aday</strong></td>
+<td>"Sonuç neden böyle? Ne yapabilirim?"</td>
+<td>Düz dille 2–3 gerekçe ("ilanın istediği X sertifikası profilinizde bulunamadı"), itiraz düğmesi, insan incelemesi süresi</td>
+<td>Diğer adayların verisi gösterilmez; model iç ayrıntıları paylaşılmaz</td>
+</tr>
+<tr>
+<td><strong>Denetçi / Risk ve Uyum</strong></td>
+<td>"Bu karar yeniden üretilebilir mi, adil miydi?"</td>
+<td>Karar günlüğü: model/kural/veri/istem/LLM sürümü, girdi profil sürümü (zaman yolculuğu), skor, kriter dökümü, geçersiz kılma, kapı kararı (PII Guard)</td>
+<td>Ham kişisel veri günlükte yok; takma adlı</td>
+</tr>
+</tbody>
+</table>
+<p><em>Neden SHAP/LIME değil?</em> Skor zaten <strong>şeffaf bir kural/kapsama hesabıdır</strong>; yaklaşık (post-hoc) açıklayıcıya gerek yoktur ve SHAP/LIME gibi yöntemler modelin davranışına yaklaşım yapar, <strong>nedensel kanıt değildir</strong>. v2'de öğrenilmiş sıralayıcı gelirse bu sınırlamayla birlikte kullanılacak, açıklama kalitesi (kararlılık, sadakat) ayrıca test edilecektir. LLM özetinin "açıklama" sanılması bilinen bir tuzaktır; bu yüzden özet gerekçeden <strong>ayrı</strong> sunulur.</p>
+<p><strong>8.3 İzleme.</strong> Drift iki türdür: <strong>veri (girdi) driftı</strong> — profil dağılımı değişir (örn. yeni CV biçimi, yeni sektör), PSI ile ölçülür; <strong>kavram driftı</strong> — girdi ile "uygunluk" arasındaki ilişki/ölçüt anlamı değişir (etiket olmadığı için doğrudan ölçülemez; bağımsız altın küme, itiraz kabul oranı ve geçersiz kılma oranıyla yakalanır).</p>
+<table>
+<thead>
+<tr>
+<th>Metrik</th>
+<th>Sıklık</th>
+<th>Uyarı / alarm eşiği</th>
+<th>Eylem</th>
+<th>Sahip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PSI: girdi dağılımı (deneyim yılı, beceri sayısı, parse güveni)</td>
+<td>Haftalık</td>
+<td>0,10 uyarı · 0,25 acil</td>
+<td>İnceleme; yeniden doğrulama; gerekirse gölgeye dön</td>
+<td>VB → MS</td>
+</tr>
+<tr>
+<td>Grup bazlı ilk-N seçilme oranı, DI (cinsiyet, yaş, kesişimsel; n ≥ 30)</td>
+<td>Haftalık</td>
+<td>&lt; 0,90 uyarı · &lt; 0,80 alarm</td>
+<td>Alarm: olay açılır (8.4), kill switch değerlendirilir</td>
+<td>RU / MS</td>
+</tr>
+<tr>
+<td>Fırsat eşitliği farkı (altın küme)</td>
+<td>Aylık</td>
+<td>|fark| &gt; 0,05</td>
+<td>Kök neden analizi (ölçüt/vekil/ayrıştırma)</td>
+<td>RU / VB</td>
+</tr>
+<tr>
+<td>İşveren geçersiz kılma oranı ve yönü</td>
+<td>Aylık</td>
+<td>Belirli bir gruba karşı sistematik kayma</td>
+<td>İşverene bildirim; ölçüt/ilan incelemesi</td>
+<td>MS</td>
+</tr>
+<tr>
+<td>"Sıralama Dışı Adaylar" listesi açılma oranı</td>
+<td>Aylık</td>
+<td>&lt; %10 (varsayım)</td>
+<td>Arayüz/eğitim iyileştirmesi (otomasyon yanlılığı sinyali)</td>
+<td>ÜM</td>
+</tr>
+<tr>
+<td>İtiraz oranı ve <strong>kabul oranı</strong></td>
+<td>Haftalık</td>
+<td>Kabul &gt; %20 (varsayım)</td>
+<td>Kural/ölçüt incelemesi (kavram driftı sinyali)</td>
+<td>AD → MS</td>
+</tr>
+<tr>
+<td>LLM özet sadakati (100 örnek): kanıt dışı iddia; yasaklı ifade filtresi tetiklenmesi</td>
+<td>Haftalık</td>
+<td>Kanıt dışı &gt; %2</td>
+<td>Özet kapatılır; istem/model gözden geçirilir</td>
+<td>MS</td>
+</tr>
+<tr>
+<td>PII kanarya testi (M5)</td>
+<td>Haftalık + her sürümde</td>
+<td><strong>0</strong></td>
+<td>LLM çağrıları durur; olay açılır</td>
+<td>RU / EM</td>
+</tr>
+<tr>
+<td>LLM sürüm regresyonu (sabit regresyon seti)</td>
+<td>Sağlayıcı değişikliğinde</td>
+<td>Fark &gt; eşik</td>
+<td>Sürüm sabitlenir/geri dönülür</td>
+<td>MS</td>
+</tr>
+<tr>
+<td>Veri kalitesi M1–M4</td>
+<td>Haftalık</td>
+<td>Bölüm 3 eşikleri</td>
+<td>Bölüm 3 eylemleri</td>
+<td>VG</td>
+</tr>
+</tbody>
+</table>
+<p><strong>8.4 Olay planı (5 adım).</strong> Olay örnekleri: PII sızıntısı; adillik alarmı; ayrımcı/uydurma özet; istem enjeksiyonu; yetkisiz erişim.</p>
+<table>
+<thead>
+<tr>
+<th>Adım</th>
+<th>Ne yapılır</th>
+<th>Kim</th>
+<th>Süre hedefi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Tespit ve sınıflandırma</td>
+<td>Alarm, itiraz kalıbı veya dış ihbar → olay kaydı, şiddet (S1 kritik … S3 düşük)</td>
+<td>RU</td>
+<td>Aynı gün</td>
+</tr>
+<tr>
+<td>2. Sınırlandırma</td>
+<td><strong>Kill switch</strong>: skor/LLM kapanır, nötr sıralamaya (başvuru tarihi) zarif geri dönüş; erişimler kısılır</td>
+<td>MS (yetki), EM (uygular)</td>
+<td>S1: saatler içinde</td>
+</tr>
+<tr>
+<td>3. Değerlendirme</td>
+<td>Etkilenen aday/işveren sayısı, kök neden, hukuki bildirim gereği</td>
+<td>RU + HK + VB</td>
+<td>24–48 saat</td>
+</tr>
+<tr>
+<td>4. Bildirim</td>
+<td>Kişisel veri ihlali → <strong>Kurul'a 72 saat</strong> ve gerekirse ilgili kişilere (md. 12/5); AI Act ciddi olay → yetkili makam (md. 73; süreler olay türüne göre değişir, genel durumda en geç 15 gün — teyit); işverenler ve etkilenen adaylar</td>
+<td>HK (A: RU)</td>
+<td>Süreye göre</td>
+</tr>
+<tr>
+<td>5. Düzeltme ve öğrenme</td>
+<td>Kök neden düzeltilir, kanarya/test eklenir, <strong>model kartı ve ADR güncellenir</strong>; yeniden yayın için go-live kapıları baştan</td>
+<td>MS</td>
+<td>≤ 2 hafta</td>
+</tr>
+</tbody>
+</table>
+<p><strong>8.5 Değişiklik yönetimi.</strong> Her skor kuralı, MDM kuralı, istem veya LLM sürümü değişikliği sürümlenir. <strong>Yeniden eğitim / kural değişikliği → adillik testi + yeni model kartı + Model Sahibi onayı + gölge karşılaştırma</strong> olmadan yayına çıkmaz. Piyasa sonrası izleme planı (md. 72) bu bölümdeki tablodur.</p>
+<div class="nogo"><p><strong>Yapmayacaklarımız ve nedeni.</strong> Özeti skorun gerekçesi gibi sunmayacağız. Sağlayıcı sürümü değişince "çalışıyor" diye geçmeyeceğiz (regresyon seti). Otomatik kendini yeniden eğiten döngü kurmayacağız (geri besleme döngüsü; Bölüm 7). Ölçülmeyen metriği model kartına "ölçüldü" diye yazmayacağız (kartta <em>ölçülmedi</em> açıkça görülür).</p></div>
+<div class="assume"><p><strong>Varsayımlarımız.</strong></p>
+<ul>
+<li>Sağlayıcı, model sürümünü sabitleme ve değişiklikten önce bildirim taahhüdü verir; vermezse şirket içi modele geçiş değerlendirilir.</li>
+<li>Bölüm 8.3'teki yüzde eşikleri (%10, %20, %2) tasarım hedefidir; gölge modda kalibre edilir.</li>
+<li>MS kill switch'i gerçekten kullanabilecek teknik yola (EM tarafından uygulanan geri dönüş) sahiptir; bu yol yayın öncesinde <strong>tatbikatla</strong> denenir.</li>
+<li>AI Act md. 73 süreleri ve KVKK 72 saat uygulaması yayın öncesi Hukuk tarafından teyit edilir.</li>
+</ul></div><h2 class="unnumbered">Sonuç: yayın kapıları, açık riskler ve 90 günlük plan</h2>
+<p>Takvim baskısı (3 ay) kapıların atlanmasına yol açmasın diye yayın kararı, aşağıdaki <strong>kapılara</strong> bağlanır; kapılar yeşil değilse yayın <strong>kayar</strong> — bu, baştan kabul edilmiş bir karardır (RACI satır 3: karar yetkisi Model Sahibi'nde).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Yayın kapısı</th>
+<th>Kanıt</th>
+<th>Karar sahibi</th>
+<th>Bugünkü durum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Hukuki dayanak, aydınlatma metni, LLM sözleşmesi (DPA, sıfır saklama, aktarım), saklama süreleri</td>
+<td>Hukuk imzası</td>
+<td>HK</td>
+<td><strong>Açık</strong></td>
+</tr>
+<tr>
+<td>G2</td>
+<td>PII Guard gerçek örneklemle ölçüldü; M5 kalıntı riski giderildi <strong>veya</strong> yazılı kabul edildi</td>
+<td>Ölçüm raporu + imza</td>
+<td>RU</td>
+<td>Bileşen hazır; sentetik sızıntı %0,29 → hedef (0) <strong>karşılanmıyor</strong></td>
+</tr>
+<tr>
+<td>G3</td>
+<td>Gölge modda adillik: DI ≥ 0,80, fırsat eşitliği farkı ≤ 0,05, kesişimsel min/max ≥ 0,80</td>
+<td>Haftalık rapor</td>
+<td>RU / MS</td>
+<td>Simülasyon hazır; gerçek ölçüm <strong>yok</strong></td>
+</tr>
+<tr>
+<td>G4</td>
+<td>Bağımsız altın küme ve kör panel (κ ≥ 0,70)</td>
+<td>Panel raporu</td>
+<td>MS / RU</td>
+<td><strong>Açık</strong></td>
+</tr>
+<tr>
+<td>G5</td>
+<td>Kill switch + nötr sıralamaya geri dönüş <strong>tatbikatı</strong></td>
+<td>Tatbikat kaydı</td>
+<td>MS / EM</td>
+<td><strong>Açık</strong></td>
+</tr>
+<tr>
+<td>G6</td>
+<td>İlan linter canlı; yasaklı ilan yayımlanamıyor (M9 = 0)</td>
+<td>Test kaydı</td>
+<td>ÜM</td>
+<td><strong>Açık</strong></td>
+</tr>
+<tr>
+<td>G7</td>
+<td>Aday portalı: bilgilendirme, "Neden?", itiraz kuyruğu, AD kapasitesi</td>
+<td>Süreç testi</td>
+<td>AD</td>
+<td><strong>Açık</strong></td>
+</tr>
+<tr>
+<td>G8</td>
+<td>Roller kişi adıyla atandı (VS, MS, RU, AD) ve Risk Komitesi tanımlı</td>
+<td>Atama yazısı</td>
+<td>Genel Müdür/CTO</td>
+<td><strong>Açık</strong></td>
+</tr>
+<tr>
+<td>G9</td>
+<td>Model kartı v1.0 ve soyağacı/katalog güncel</td>
+<td>Kart imzası</td>
+<td>MS</td>
+<td>v0.1 taslak</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>Pazarlama dili düzeltildi ("tarafsız" iddiası yok)</td>
+<td>Metin onayı</td>
+<td>ÜM + HK</td>
+<td><strong>Açık</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>90 günlük plan.</strong> <em>Hafta 1–4 — temel:</em> alım + lakehouse + MDM iskeleti, PII Guard'ın üretim sürümü, ilan linter, rol atamaları, hukuki işler (G1, G6, G8). <em>Hafta 5–8 — gölge mod:</em> skor kararı etkilemeden çalışır; kalite (M1–M9) ve adillik metrikleri toplanır; kör panel altın kümeyi oluşturur; kill switch tatbikatı (G2–G5). <em>Hafta 9–11 — pilot:</em> az sayıda işverenle, insan paneli yan yana; itiraz yolu canlı (G7). <em>Hafta 12 — go/no-go:</em> tüm kapılar yeşilse genel yayın; değilse pilotta kalınır.</p>
+<p><strong>Kabul ettiğimiz ve açık kalan riskler.</strong> (1) Kural tabanlı PII tespiti serbest metindeki sözlük dışı adları kaçırabilir (G2 ile yönetilir). (2) Gönüllü beyan seçilim yanlılığı taşır; adillik ölçümü gruplar için geniş belirsizlik içerebilir. (3) Skor kalitesi işveren ilanının kalitesine bağlıdır. (4) Hukuki dayanaklar yayın öncesi Hukuk tarafından teyit edilmelidir (AI Act tarihi birincil kaynakta doğrulandı; KVKK md. 9 aktarım yöntemi ve md. 11/g kapsamı Hukuk'a bırakıldı). (5) Bu dosyadaki tüm sayısal kanıt <strong>sentetiktir</strong>; gerçek dünya performansı gösterilmemiştir.</p></main>
+<section class="appx"><h2 class="unnumbered">Ek-A · Diyagram 1 — Sistem bağlamı (C4 Seviye 1)</h2>
+<div class="diagram"><img src="../docs/architecture/01-context.svg"></div>
+<p class="caption">Akıllı Ön Eleme yeni sistemdir; çekirdek platformdan olay alır, yalnızca <b>maskelenmiş</b> metni bulut LLM'e gönderir, kararı işveren verir. Kaynak: <code>docs/architecture/01-context.mmd</code></p></section>
+<section class="appx"><h2 class="unnumbered">Ek-A · Diyagram 2 — Konteynerler (C4 Seviye 2)</h2>
+<div class="diagram"><img src="../docs/architecture/02-container.svg"></div>
+<p class="caption">Mor: çalışan bileşenimiz <b>PII Guard</b>. Turuncu: yalnızca Risk ve Uyum'un eriştiği Adillik Denetim Deposu (ayrı yol). Yönetişim konteynerleri (izleme, katalog) veri hattından ayrıdır. Kaynak: <code>02-container.mmd</code></p></section>
+<section class="appx"><h2 class="unnumbered">Ek-A · Diyagram 3 — Veri akışı ve soyağacı</h2>
+<div class="diagram"><img src="../docs/architecture/03-dataflow-lineage.svg"></div>
+<p class="caption">Q1/Q2: kalite kapıları (Bölüm 3). Erişim düzeyleri katman başlıklarında. PII Guard'ın BLOCK kararı LLM çağrısını durdurur. Karar Günlüğü her sıralamanın sürümlerini tutar (md. 12). Kaynak: <code>03-dataflow-lineage.mmd</code></p></section><section class="appx kaynak"><h2 class="unnumbered">Ek-B · Kaynakça</h2><p>[1] Ders materyalleri: Yapay Zeka için Veri Yönetişimi ve Etik Çerçeveler, 2026-27 Güz — Hafta 1–11 ders sunumları (Saltan, Ü. E.); Dönem Projesi Yönergesi.</p><p>[2] Avrupa Parlamentosu ve Konsey (2024). Regulation (EU) 2024/1689 (Yapay Zeka Tüzüğü / AI Act): Annex III md. 4(a); md. 6(3), 9–15, 17, 26, 50, 72, 73, 86. <i>Uygulama tarihleri (Dijital Omnibus değişikliği) EUR-Lex'ten teyit edilmelidir.</i></p><p>[3] 6698 sayılı Kişisel Verilerin Korunması Kanunu: md. 4, 5, 6, 7, 9, 10, 11, 12 (2024 değişiklikleri için güncel metne bakılmalıdır). KVKK Kurulu, Kişisel Veri İhlali Bildirimi kararı (2019/10) — 72 saat uygulaması için güncel durum teyit edilmelidir.</p><p>[4] Mitchell, M. vd. (2019). Model Cards for Model Reporting. <i>FAT* '19</i>.</p><p>[5] Gebru, T. vd. (2021). Datasheets for Datasets. <i>Communications of the ACM</i>, 64(12).</p><p>[6] Seiner, R. S. (2014). <i>Non-Invasive Data Governance</i>. Technics Publications.</p><p>[7] DAMA International (2017). <i>DAMA-DMBOK: Data Management Body of Knowledge</i> (2. baskı).</p><p>[8] Hardt, M., Price, E., Srebro, N. (2016). Equality of Opportunity in Supervised Learning. <i>NeurIPS</i>.</p><p>[9] Chouldechova, A. (2017). Fair prediction with disparate impact. <i>Big Data</i>, 5(2); Kleinberg, J., Mullainathan, S., Raghavan, M. (2017). Inherent Trade-Offs in the Fair Determination of Risk Scores. <i>ITCS</i>.</p><p>[10] Barocas, S., Selbst, A. D. (2016). Big Data's Disparate Impact. <i>California Law Review</i>, 104.</p><p>[11] ABD EEOC (1978). Uniform Guidelines on Employee Selection Procedures, 29 CFR 1607 (dörtte beş / four-fifths kuralı).</p><p>[12] Dastin, J. (2018). Amazon scraps secret AI recruiting tool that showed bias against women. Reuters.</p><p>[13] OpenLineage ve OpenMetadata projeleri — soyağacı ve katalog dokümantasyonu.</p><p>[14] PSI (Population Stability Index) 0,10 / 0,25 eşikleri: kredi skorlama uygulamasından yaygın pratik eşikleridir; kuruma özgü kalibre edilmelidir.</p><p class="small"><b>Çalışan çıktı ve kanıt:</b> depo — <code>pii_guard/</code>, <code>tools/</code>, <code>tests/</code>, <code>reports/</code>, <code>docs/adr/</code>. Sentetik veri yöntemi: <code>data/synthetic/README.md</code>.</p></section></body></html>

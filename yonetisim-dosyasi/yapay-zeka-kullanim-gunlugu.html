@@ -1,0 +1,265 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><title>Yapay Zeka Kullanım Günlüğü</title><style>
+@page { size: A4 landscape; margin: 12mm 12mm 14mm 12mm;
+        @bottom-center { content: counter(page); font: 8pt 'Segoe UI', Arial, sans-serif; color: #666; } }
+html { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 9.5pt; line-height: 1.38; color: #1d1d1f; }
+h1 { font-size: 20pt; color: #0b3d6e; margin: 0 0 6pt; } h2 { font-size: 13pt; color: #0b3d6e; border-bottom: 2px solid #0b3d6e; margin: 14pt 0 5pt; break-after: avoid; }
+blockquote { border-left: 3pt solid #b9770e; background: #fff8e8; margin: 6pt 0; padding: 4pt 10pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 8.3pt; line-height: 1.3; }
+th, td { border: 0.6pt solid #b5bcc7; padding: 2.5pt 4pt; vertical-align: top; text-align: left; }
+th { background: #e8eef6; color: #0b3d6e; } tr { break-inside: avoid; } thead { display: table-header-group; }
+code { font-family: Consolas, monospace; font-size: .92em; background: #f1f3f6; padding: 0 2pt; }
+</style><body><h1>Yapay Zeka Kullanım Günlüğü</h1>
+<p>Grup no: <strong>yok (tek üyeli)</strong> · Üye: <strong>Uygar Keçeli – 221401023</strong></p>
+<blockquote>
+<p><strong>Önemli — bu günlüğün kaynağı ve sınırı.</strong> Bu günlükteki kayıtlar, Claude (Anthropic; Claude Code oturumu) ile yürütülen çalışma sırasında <strong>gerçekten yaşanan olaylardan</strong> derlenmiştir (oturum 17–18 Aralık 2026). Projenin büyük bölümü (kod, belgeler, diyagramlar) Claude tarafından üretilmiş, hazırlayan üye tarafından <strong>gözden geçirilmek üzere</strong> teslim edilmiştir.
+Hocanın kuralı: <em>"Satırı açıklayamıyorsanız teslim etmeyin."</em> Bu yüzden hazırlayan üye aşağıdaki kayıtları ve ilgili kodu <strong>kendisi okuyup doğrulamalı</strong>, kullandığı başka YZ araçlarını ve kendi karşılaştırma/ders/hoca görüşmesi notlarını <strong>aşağıdaki tabloya kendi satırlarıyla eklemelidir</strong>. Hiçbir kaydı gerçekleşmemiş bir olayla doldurmayın; kayıt uydurmak yönergedeki dürüstlük kuralını çiğner.</p>
+</blockquote>
+<h2>1. Kayıtlar</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Tarih</th>
+<th>Araç</th>
+<th>Ne istedik</th>
+<th>Ne üretti</th>
+<th>Ne yaptık ve ne öğrendik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>Dönem projesi yönergesini ve 11 ders sunumunu okuyup teslim edilecekleri çıkarmasını; "ara teslim yok, projeyi direkt yapalım" dedik</td>
+<td>Teslim listesi: Yönetişim Dosyası (10–15 sayfa, 8 bölüm), İz çıktısı, YZ günlüğü (≥ 12 kayıt, ≥ 3 hata kaydı), sunum, akran değerlendirmesi; slayt metinlerini çıkarmak için bir betik</td>
+<td>Yönergenin kurallarını (sentetik veri, her satır açıklanabilir, bilinmeyeni uydurma, her üye ≥ 1 commit) projeye <strong>kısıt</strong> olarak aldık. Öğrendik: Yönergede 8 bölümün her biri "Varsayımlarımız" ile bitmeli; bu, belgenin yapısını belirledi</td>
+</tr>
+<tr>
+<td>2</td>
+<td>17–18.12.2026</td>
+<td>Claude Code (soru aracı)</td>
+<td>Vaka ve iz seçimi için seçenekler</td>
+<td>Vaka B (İşKöprüsü) ve İz B (mimari + çalışan bileşen) önerileri, gerekçeleriyle</td>
+<td>Önerilen seçenekler arasından <strong>Vaka B ve İz B'yi seçtik</strong>. Claude'un gerekçesi: Vaka B yüksek riskli YZ, etiket ve yanlılık sorunlarını bir arada taşıyor; İz B hem diyagram hem çalışan bileşen istiyor. <strong>[KENDİ NOTUNUZ: kendi gerekçenizi buraya yazın — jüri "neden bu vaka" diye sorar.]</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>17–18.12.2026</td>
+<td>Claude Code (web araması)</td>
+<td>AI Act'te işe alım sistemlerinin sınıfı ve yükümlülük tarihleri</td>
+<td>Annex III 4(a), Art. 6(3) profilleme, Art. 26(11), Art. 86 özeti; Dijital Omnibus ile ertelenen tarihler</td>
+<td>Bölüm 1'e <em>"EUR-Lex'ten teyit edilmeli"</em> notuyla aldık. <strong>Bkz. hata kaydı H1</strong> (kaynaklar çelişti). Öğrendik: düzenleme tarihleri hızlı değişir; arama özeti kanıt değildir</td>
+</tr>
+<tr>
+<td>4</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>Bileşen seçimi: hangi yönetişim kontrolü çalışır halde gösterilmeli</td>
+<td>Kişisel veri tespiti + maskeleme + "LLM'e gidebilir mi?" kapısı (<code>pii_guard</code>) önerisi; maskeleme/takma adlandırma/anonimleştirme ayrımı; politika: kişisel veriyi maskele, özel nitelikli/dolaylı hassası <strong>kaldır</strong></td>
+<td>Bileşen seçimini Claude yaptı (proje kapsamını ona bıraktık); gerekçe: ölçülebilir (P/R/F1, sızıntı) ve KVKK + AI Act ile doğrudan ilişkili. <strong>[KENDİ NOTUNUZ: bu seçimi onaylıyor musunuz? Kendi cümlenizle yazın.]</strong> Öğrendiğimiz: "maskeleme" ile "anonimleştirme" aynı şey değildir; CV serbest metni anonimleştirmesi en zor veridir (Bölüm 6.2)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>Sentetik, etiketli özgeçmiş üreticisi (gerçek kişi verisi olmadan)</td>
+<td><code>tools/generate_synthetic_cvs.py</code>: ad havuzları, algoritmik TC/IBAN/telefon, çeldiriciler ("Deniz Bank", "Evli çiftlere yönelik platform")</td>
+<td>Üretimin nasıl yapıldığını <code>data/synthetic/README.md</code>'ye yazdırdık (yönerge şartı). Öğrendik: çeldirici yazmak, yanlış pozitifleri görünür kılar; sentetik veri, kuralları yazan kişinin varsayımlarını taşır</td>
+</tr>
+<tr>
+<td>6</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>Dev kümesi üzerinde ilk ölçüm</td>
+<td>Precision 0,935; recall 0,995; 100 belgede ortalama 52 yanlış pozitif (ilk dev koşusu; en sık: "Evli" ×73, "Askerlik danışmanlığı" ×64, "Dr" ×16)</td>
+<td><strong>Bkz. hata kayıtları H2–H5.</strong> Hataları, ölçüm raporunun tür bazlı tablosundan ve yanlış pozitif/kaçan örnek listelerinden okuyup düzelttik. Öğrendik: ölçüm, kodun neyi yanlış yaptığını göstermenin en hızlı yolu</td>
+</tr>
+<tr>
+<td>7</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>Ölçümü "iyimserlikten" korumak: dev/test ayrımı, taze test</td>
+<td>Frozen test kümesi (tohum 22); ilk koşuda telefon biçimi hatası bulununca <strong>yeni test kümesi (tohum 33)</strong> üretildi, ilk koşu şeffaflık için saklandı</td>
+<td><strong>Bkz. H6.</strong> Öğrendik: test kümesinde bulunan hata düzeltilince o küme artık "temiz" test değildir; taze küme üretmek ve ilk koşuyu saklamak dürüst raporlamadır</td>
+</tr>
+<tr>
+<td>8</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>Taban çizgisi karşılaştırması: yalnızca ad sözlüğü vs çok kaynaklı ad tespiti</td>
+<td>Taban çizgisinde Türkçe dışı kökenli adlarda recall 0,00, Türkçe adlarda 0,70; tam dedektörde ≥ 0,97</td>
+<td>Bunu Bölüm 6.7 ve model kartına "eşit olmayan koruma" argümanı olarak aldık. Öğrendik: tek kaynaklı tespitin kapsama farkı, kendi başına bir adalet sorunudur. <strong>Dikkat:</strong> sayılar iyimser (veri ve kurallar aynı ekipten); bunu her yerde yazdık</td>
+</tr>
+<tr>
+<td>9</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>Adillik simülasyonu: tıklama etiketli model vs ölçüt tabanlı skor</td>
+<td><code>tools/fairness_demo.py</code>; naif model DI(cinsiyet) 0,26; ölçüt skoru 0,94; geri besleme turları</td>
+<td>Beklenti: geri besleme döngüsünün yanlılığı <strong>büyüteceği</strong>. Sonuç: büyütmedi, seviyeyi korudu. Metne gerçek sonucu yazdık ("büyümedi ama düzelmedi"), parametre oynayıp beklenen sonucu almadık. Öğrendik: sonucu beklentiye göre ayarlamak yerine raporlamak</td>
+</tr>
+<tr>
+<td>10</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>C4 Seviye 1 ve 2 ile veri akışı/soyağacı diyagramları (Mermaid)</td>
+<td>Önce Mermaid'in yerleşik <code>C4Context/C4Container</code> söz dizimi; sonra <code>flowchart</code> ile yeniden çizim</td>
+<td><strong>Bkz. H7, H8.</strong> Öğrendik: araç, notasyonu desteklese de okunabilir çizmeyi garanti etmez; görseli <strong>render edip gözle</strong> kontrol etmeden teslim etmedik</td>
+</tr>
+<tr>
+<td>11</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>5 ADR (bağlam / karar / alternatifler / sonuçlar + yönetişim etkisi)</td>
+<td>ADR-0001…0005</td>
+<td>ADR-0004'te bir hukuki atıf hatası bulduk (<strong>H9</strong>). Öğrendik: alternatifler sütunu, kararın neden "doğal" olanın değil bunun seçildiğini gösteriyor</td>
+</tr>
+<tr>
+<td>12</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>Yönetişim Dosyası'nın 8 bölümü (taslak) + PDF üretimi</td>
+<td>Markdown bölümler → HTML → PDF; içindekiler, sayfa numarası, yer imi</td>
+<td>Belgedeki sayılar (0,26 / 0,94 / %0,29 / %83) rapor dosyalarıyla çapraz kontrol edildi; model kartında "hedef" ile "ölçülen" ayrıldı; M5 hedefinin karşılanmadığı <strong>açıkça</strong> yazıldı (G2 kapısı). <strong>[KENDİ NOTUNUZ: Bölüm 1–8'i okuyup anlamadığınız yeri işaretleyin ve Claude'a sorun.]</strong> Öğrendik: belge, kodun gösterdiğinden fazlasını iddia etmemeli</td>
+</tr>
+<tr>
+<td>13</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>Sunum akışı ve olası jüri soruları</td>
+<td><code>docs/sunum-akisi.md</code></td>
+<td>Taslak olarak aldık; <strong>cevapların kendi cümlelerinizle prova edilmesi gerekiyor</strong> (henüz yapılmadı). En riskli soru: "bu sayılar neden bu kadar iyi?" — cevap: iyimser, veriyi ve kuralları aynı ekip yazdı, serbest metindeki ad bilgisi kaçıyor</td>
+</tr>
+<tr>
+<td>14</td>
+<td>17–18.12.2026</td>
+<td>Claude Code</td>
+<td>Temiz ortamda doğrulama (testler, README adımları, sayfa sayısı)</td>
+<td>Testler çalıştırıldı; sayfa sayısı ve içerik kontrolleri</td>
+<td>Depo, veri ve rapor dosyaları olmadan temiz bir klasöre kopyalandı; 29 test geçti (3 bilinen sınırlılık beklenen başarısızlık), README adımları çalıştı, üretilen veri ve rapor dosyaları orijinallerle <strong>birebir aynı</strong> (hash karşılaştırması). Sonuçlar teslim paketindeki <code>TESLIM-KONTROL-LISTESI.md</code>'de. <strong>Bkz. H10.</strong> Öğrendik: "benim makinemde çalışıyor" yerine temiz klasörde çalıştırmak, yol/kodlama hatalarını yakalar</td>
+</tr>
+<tr>
+<td>15</td>
+<td>23.12.2026</td>
+<td>Claude Code (web araması + tarayıcıda EUR-Lex)</td>
+<td>"Teyit edilmeli" diye bıraktığımız hukuki tarihleri kontrol etmesi: AI Act Dijital Omnibus Annex III tarihi, KVKK 72 saat ve 2024 değişikliği</td>
+<td>Önce arama özetleri (hukuk büroları, bloglar); EUR-Lex sayfası HTTP istemcisiyle boş döndü (202). Sonra gerçek tarayıcıda Regulation (EU) 2026/1744 metni açılıp okundu: 8 Temmuz 2026, OJ 24.7.2026, md. 113 değişikliği ile Annex III için 2 Aralık 2027, Annex I için 2 Ağustos 2028; md. 10(5) silinip md. 4a'ya taşınmış. KVKK'nın resmî sayfaları 72 saati ve md. 9'un 2024'te değiştiğini doğruluyor</td>
+<td>Belge metinlerini <strong>birincil kaynağa</strong> göre güncelledik (Bölüm 1, 6, Sonuç, mimari gerekçe). <strong>Bkz. H1 (çözüldü) ve H13.</strong> Öğrendik: ikincil özet ile yayımlanmış metin arasındaki farkı, metni kendin okuyarak kapatırsın. KVKK md. 6/11/g kapsamı ve md. 9 yöntemi Hukuk'a bırakıldı</td>
+</tr>
+<tr>
+<td>16</td>
+<td>23.12.2026</td>
+<td>Claude Code</td>
+<td>Sunum slaytları (9 slayt, notlarla) ve tek komutlu demo (<code>calistir.py</code>)</td>
+<td><code>sunum/build_sunum.py</code>: python-pptx ile .pptx üretimi ve aynı geometriden PNG önizleme + metin taşması denetimi. Sonra LibreOffice 26.8 (resmî Document Foundation MSI'sinden, kurulmadan klasöre açıldı) ile .pptx PDF'e çevrilip dokuz slaydın tamamına bakıldı</td>
+<td>Önizlemeye bakıp boş kalan alanları ve tek kelimelik satırı düzelttik. İlk sürümde PowerPoint/LibreOffice yoktu, dosya hedef programda açılmamıştı ve şema doğrulayıcı da bu ortamda çalışmadı (<strong>bkz. H12</strong>); sonradan LibreOffice'te açıp bakınca taşma, kesilme ya da bozuk grafik görülmedi. Demo slaydı canlı anlatım yerine "gönüllünün çalıştıracağı tek komut" olarak yeniden düzenlendi. <strong>Gerçek PowerPoint'te açılıp bakılmadı</strong>; Öğrendik: üretilen dosyayı hedef programda açmak, kendi önizlememizin yerini tutmaz</td>
+</tr>
+<tr>
+<td>17</td>
+<td>[tarih]</td>
+<td>[araç]</td>
+<td>[kendi kaydınızı ekleyin]</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>2. Yapay zekanın yanıldığı / yanıltıcı olduğu durumlar (≥ 3 zorunlu; burada 13)</h2>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Ne oldu</th>
+<th>Nasıl fark ettik</th>
+<th>Ne yaptık</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H1</strong></td>
+<td>Bir arama sonucu özeti, Art. 26/86'nın 2 Ağustos 2026'dan itibaren uygulanacağını söyledi; diğer kaynaklar (Dijital Omnibus) Annex III yüksek riskli yükümlülüklerin 2 Aralık 2027'ye ertelendiğini söyledi</td>
+<td>İki kaynağın <strong>çeliştiğini</strong> fark ettik</td>
+<td>Metne iki tarihten birini kesin diye yazmadık; "EUR-Lex'ten teyit edilmeli" notu koyduk, Hukuk'a teyit görevi verdik <strong>Çözüm (23.12.2026):</strong> Regulation (EU) 2026/1744'ün yayımlanmış metninde Annex III için tarih 2 Aralık 2027; md. 26 ve 86 de Bölüm III Kısım 3'te olduğu için aynı tarihe tabidir — arama özeti yanlıştı</td>
+</tr>
+<tr>
+<td><strong>H2</strong></td>
+<td>İlk regex'ler "Evli çiftlere yönelik bir platform…" cümlesini <strong>medeni durum</strong>, "Askerlik danışmanlığı yapan portal…" cümlesini <strong>askerlik</strong> olarak işaretledi (sırasıyla 73 ve 64 yanlış pozitif, dev kümesinde)</td>
+<td>Çeldirici cümleleri bilerek yazmıştık; ölçüm raporunun yanlış pozitif listesi bunları gösterdi</td>
+<td>Serbest metin kurallarını yalnızca kişinin kendini anlattığı kalıplarla ("evliyim", "askerliğimi tamamladım") sınırladık</td>
+</tr>
+<tr>
+<td><strong>H3</strong></td>
+<td><code>Prof. Dr. Ozan Kılıç</code> biçiminde ardışık unvanlarda "Dr" <strong>ad</strong> sanıldı (16 yanlış pozitif) ve ardışık unvan içeren satırlarda adlar kaçabiliyordu (ilk dev koşusunda 12 ad kaçırma vardı)</td>
+<td>Ölçümde en sık yanlış pozitif "Dr" çıktı; kaçan adların bağlamını yazdırdık</td>
+<td>Unvan zincirini tek parça olarak yakalayan kural + test (<code>test_title_chain_is_not_a_name</code>)</td>
+</tr>
+<tr>
+<td><strong>H4</strong></td>
+<td>Telefon regex'i satır sonunu aşarak <code>…445566\n- 2019</code> metnini telefon sandı</td>
+<td>Dev ölçümünde yanlış pozitif örneği olarak göründü</td>
+<td>Ayraç sınıfı satır sonunu içermeyecek biçimde daraltıldı; test eklendi</td>
+</tr>
+<tr>
+<td><strong>H5</strong></td>
+<td>Windows Türkçe konsolu (cp1254) <code>→</code> karakterini yazamadı: <code>UnicodeEncodeError</code></td>
+<td>İlk çalıştırma çöktü</td>
+<td>Çıktı akışları UTF-8'e zorlandı</td>
+</tr>
+<tr>
+<td><strong>H6</strong></td>
+<td>Telefon regex'i <code>0 (551) 480 68 11</code> biçiminde baştaki "0 "ı bırakıyordu (test kümesinde bulundu)</td>
+<td>İlk test koşusunda span tabanlı recall %99,8 görünürken karakter-ağırlıklı sızıntı oranı %0,44 çıktı (<code>reports/test1_ilk_kosu.md</code>); örtüşme ≥ %50 kuralı kısmi maskelemeyi "doğru" saydığı için sızıntıyı karakter düzeyinde, telefon örneklerine tek tek bakarak bulduk</td>
+<td>Kural düzeltildi; test kümesi artık "temiz" olmadığından <strong>yeni tohumla yeni test kümesi</strong> üretildi, ilk koşu <code>reports/test1_ilk_kosu.md</code> olarak saklandı</td>
+</tr>
+<tr>
+<td><strong>H7</strong></td>
+<td><code>re.IGNORECASE</code> ile ad kalıbı (<code>[A-Z]…</code>) küçük harfli sözcükleri de yakaladı: ipucu sözcüğünden sonra "Delal Kaya <strong>ile</strong>" bütünüyle ad sayıldı. Ölçümde bu <strong>fazla maskeleme</strong> olarak sayılmıyordu (örtüşme ≥ %50 kuralı kabul ediyordu)</td>
+<td>Birim testi (<code>Delal Kaya</code> tam eşleşme) başarısız oldu</td>
+<td>İpucu sözcüğü kısmına kapsamlı bayrak <code>(?i:…)</code> verildi; <strong>ölçüm kuralının bu hatayı gizlediğini</strong> not ettik</td>
+</tr>
+<tr>
+<td><strong>H8</strong></td>
+<td>Mermaid'in yerleşik C4 söz dizimi, oklarla etiketleri üst üste bindiren ve çok uzun bir çizim üretti; ayrıca üretilen SVG dosyaları <strong>geçerli XML değildi</strong> (<code>&lt;br&gt;</code>), bu yüzden PDF'te görsel kırık çıktı</td>
+<td>Çizimi PNG'ye çevirip <strong>gözle</strong> inceledik; PDF sayfalarını resme çevirip baktığımızda görsel yoktu</td>
+<td>C4 gösterimini koruyarak <code>flowchart</code> ile yeniden çizdik; SVG'yi geçerli XML'e çevirip yeniden ürettik; PNG'yi de ekledik</td>
+</tr>
+<tr>
+<td><strong>H9</strong></td>
+<td>ADR-0004'te "md. 22 benzeri otomatik karar riski" yazıldı; "md. 22" KVKK'da değil, <strong>GDPR</strong>'da otomatik karar maddesidir</td>
+<td>Belgedeki atıfları tek tek gözden geçirirken fark ettik</td>
+<td>"GDPR md. 22 mantığıyla" olarak düzeltildi</td>
+</tr>
+<tr>
+<td><strong>H10</strong></td>
+<td><code>mask</code> komutu, Windows PowerShell'in BOM'lu UTF-8 olarak kaydettiği dosyayı BOM'u atmadan okudu; çıktının başında görünmez BOM karakteri kaldı</td>
+<td>Temiz kopyada README adımlarını çalıştırırken çıktının bayt dökümüne baktık</td>
+<td>Dosya <code>utf-8-sig</code> ile okunur hale getirildi</td>
+</tr>
+<tr>
+<td><strong>H11</strong></td>
+<td>Günlük kaydı yazarken ilk dev koşusuna ("52/100 belgede yanlış pozitif") ve ilk test koşusundaki telefon sızıntısına ("%1,38") ait sayıları, rapor çıktılarına bakmadan yazdı; bunlardan biri (%1,38) hiçbir raporda yoktu</td>
+<td>Bu günlüğü gözden geçirirken sayıları oturum kayıtlarındaki gerçek rapor çıktılarıyla karşılaştırdık</td>
+<td>"%1,38" kaldırıldı; gerçek değerler yazıldı (ilk dev koşusu: precision 0,935, recall 0,995, 100 belgede ortalama 52 yanlış pozitif; ilk test koşusu: recall %99,8, karakter-ağırlıklı sızıntı %0,44). Dersi: günlükteki her sayı bir rapor dosyasına bağlanmalı</td>
+</tr>
+<tr>
+<td><strong>H12</strong></td>
+<td>Slayt metnine veri sözleşmesinin 8 alanını ("amaç, sahip, şema, kalite, erişim, saklama, sürüm, soyağacı") ezberden yazdı; gerçek alanlar bunlar değildi</td>
+<td>Sunum notunu yazarken Bölüm 4.2'deki tabloyla karşılaştırdık</td>
+<td>Gerçek alanlar yazıldı: sahiplik, alan, KPI ilişkisi, kullanım amacı, erişim seviyesi, soyağacı, kalite SLA, YZ kullanım durumu. Dersi: slayttaki her iddia belgedeki bir satırla eşleşmeli</td>
+</tr>
+<tr>
+<td><strong>H13</strong></td>
+<td>Belgeler ve ders malzemesi, yanlılık tespiti için özel nitelikli veri istisnasını "AI Act md. 10(5)" olarak anıyordu; Dijital Omnibus bu fıkrayı <strong>sildi</strong> ve içeriği yeni md. 4a'ya taşıdı (şartlar sıkılaştı)</td>
+<td>EUR-Lex'te Reg. 2026/1744'ün değiştirdiği maddeleri tararken "Article 10 … (b) paragraph 5 is deleted" ifadesini gördük</td>
+<td>Bölüm 6.4 ve Bölüm 1 notu md. 4a'ya göre düzeltildi. Dersi: yürürlükteki metin, eski ders notundan farklı olabilir; atıfları yayımlanmış güncel metinle kontrol et</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Bu günlükten çıkan genel dersler</h2>
+<ol>
+<li>Üretilen kodun <strong>ölçümü</strong>, kodu yazandan bağımsız bakmayı sağlar; ancak ölçüm de kendi varsayımlarını taşır (H7: ölçüm kuralı bir hatayı saklıyordu).</li>
+<li>Dev kümesinde mükemmel skor (1,000) bir <strong>kanıt değil uyarıdır</strong>; test kümesi ve görülmemiş kalıplar gerekir.</li>
+<li>Yapay zekanın ürettiği hukuki atıf ve tarihler, <strong>kaynağından teyit edilmeden</strong> teslim edilmez (H1, H9).</li>
+<li>Görsel çıktı (diyagram, PDF) <strong>render edilip gözle</strong> kontrol edilmelidir (H8).</li>
+</ol></body></html>
