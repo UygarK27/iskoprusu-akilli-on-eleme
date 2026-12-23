@@ -1,0 +1,3 @@
+# pii_guard: yalnızca standart kütüphane (Python >= 3.10; 3.13 ile denendi)
+# tools/fairness_demo.py için:
+numpy>=1.26
