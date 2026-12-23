@@ -1,0 +1,25 @@
+flowchart TB
+    classDef person fill:#08427b,stroke:#052e56,color:#fff
+    classDef system fill:#1168bd,stroke:#0b4884,color:#fff
+    classDef ext fill:#8a8a8a,stroke:#5e5e5e,color:#fff
+
+    aday("<b>Aday</b><br/>[Kişi]<br/>CV yükler, başvurur;<br/>bilgilendirilir, itiraz edebilir"):::person
+    ik("<b>İşveren İK Uzmanı</b><br/>[Kişi]<br/>İlan ve ölçüt girer, sıralı listeyi<br/>inceler; kararı KENDİSİ verir"):::person
+    uyum("<b>Risk ve Uyum / KVKK</b><br/>[Kişi]<br/>Adillik ve gizlilik denetimi,<br/>olay yönetimi"):::person
+    goz("<b>Veri Gözetmeni</b><br/>[Kişi]<br/>Sözlük, kalite eşikleri,<br/>referans veri"):::person
+
+    sys["<b>Akıllı Ön Eleme</b><br/>[Yazılım sistemi - YENİ]<br/>Başvuruları ilan ölçütlerine göre sıralar,<br/>gerekçeli kısa özet üretir.<br/>Karar vermez, öneri sunar.<br/>AI Act: yüksek riskli sistem"]:::system
+
+    core["<b>İşKöprüsü Çekirdek Platform</b><br/>[Yazılım sistemi - mevcut]<br/>İlan, başvuru, hesap ve davranış verisi"]:::ext
+    llm["<b>Bulut LLM API</b><br/>[Dış sistem - veri işleyen]<br/>Yalnızca MASKELENMİŞ metin alır;<br/>sıfır saklama şartı"]:::ext
+    mail["<b>E-posta / Bildirim Servisi</b><br/>[Dış sistem]<br/>Aday ve işveren bildirimleri"]:::ext
+
+    aday -->|"CV yükler, başvurur"| core
+    ik -->|"İlan ve ölçüt girer"| core
+    core <-->|"Başvuru/ilan olayları ↔<br/>skor, gerekçe, özet (API)"| sys
+    ik -->|"Sıralı listeyi görür,<br/>gerekirse geçersiz kılar"| sys
+    aday -->|"Neden bu sonuç? / itiraz"| sys
+    uyum -->|"Adillik raporu, olay, denetim"| sys
+    goz -->|"Sözlük ve eşik yönetimi"| sys
+    sys -->|"Maskelenmiş özet isteği (HTTPS)"| llm
+    sys -->|"Aday bilgilendirme,<br/>itiraz yanıtı"| mail

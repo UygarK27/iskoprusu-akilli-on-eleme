@@ -1,0 +1,62 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 22
+    rankSpacing: 38
+---
+flowchart TB
+    classDef person fill:#08427b,stroke:#052e56,color:#fff
+    classDef cont fill:#1168bd,stroke:#0b4884,color:#fff
+    classDef db fill:#2b7fd1,stroke:#0b4884,color:#fff
+    classDef restricted fill:#b9770e,stroke:#7e5109,color:#fff
+    classDef ext fill:#8a8a8a,stroke:#5e5e5e,color:#fff
+    classDef guard fill:#7d3c98,stroke:#512e5f,color:#fff
+
+    core["<b>Çekirdek Platform</b><br/>[mevcut sistem]"]:::ext
+    llm["<b>Bulut LLM API</b><br/>[dış sistem]"]:::ext
+    ik("<b>İşveren İK Uzmanı</b>"):::person
+    aday("<b>Aday</b>"):::person
+    uyum("<b>Risk ve Uyum</b>"):::person
+
+    subgraph SYS["Akıllı Ön Eleme — sistem sınırı"]
+        subgraph HAT["Veri hattı"]
+                ingest["<b>Alım Servisi</b><br/>[Python, kuyruk tüketicisi]<br/>CV/ilan olaylarını alır"]:::cont
+            lake[("<b>Lakehouse</b><br/>[nesne depolama + tablo formatı]<br/>bronze → silver → gold<br/>zaman yolculuğu")]:::db
+            parse["<b>Ayrıştırma ve Standartlaştırma</b><br/>[Python]<br/>alan çıkarır, MDM ile eşler"]:::cont
+            mdm["<b>MDM / Referans Veri</b><br/>[servis]<br/>Aday, Okul, İşveren,<br/>Meslek, Beceri"]:::cont
+        end
+        subgraph KARAR["Karar ve açıklama"]
+                score["<b>Uygunluk Skoru Servisi</b><br/>[Python, deterministik]<br/>ölçüt tabanlı; yasaklı<br/>öznitelik denetimi"]:::cont
+            guard["<b>PII Guard</b> (bu depo)<br/>[Python, bağımlılıksız]<br/>maskele · kaldır ·<br/>ALLOW / REVIEW / BLOCK"]:::guard
+            summ["<b>Özet Servisi</b><br/>[Python + LLM istemcisi]<br/>kanıt aralıklı özet;<br/>skoru değiştiremez"]:::cont
+            declog[("<b>Karar Günlüğü</b><br/>[eklemeli depo]<br/>model/kural/veri/istem/<br/>LLM sürümü, geçersiz kılma")]:::db
+            web["<b>İşveren Arayüzü</b><br/>[web]<br/>sıralı liste, ölçüt dökümü,<br/>Sıralama Dışı Adaylar"]:::cont
+            portal["<b>Aday Portalı</b><br/>[web]<br/>düz dille neden, itiraz"]:::cont
+        end
+        subgraph YON["Yönetişim"]
+                audit[("<b>Adillik Denetim Deposu</b><br/>[kısıtlı şema]<br/>gönüllü beyan: cinsiyet,<br/>yaş bandı, bölge")]:::restricted
+            monitor["<b>İzleme ve Olay Servisi</b><br/>[Python + zamanlayıcı]<br/>PSI, adillik panosu,<br/>kalite metrikleri, kill switch"]:::cont
+            catalog["<b>Katalog ve Soyağacı</b><br/>[OpenMetadata + OpenLineage]<br/>sözlük, sözleşmeler, soyağacı"]:::cont
+        end
+    end
+
+    core -->|"başvuru olayı"| ingest
+    ingest -->|"ham CV (bronze)"| lake
+    lake --> parse
+    parse <-->|"standartlaştırma"| mdm
+    parse -->|"gold profil"| lake
+    lake -->|"gold profil + ilan ölçütleri"| score
+    lake -->|"metin parçaları"| guard
+    guard -->|"yalnızca ALLOW/REVIEW"| summ
+    summ -->|"istek (HTTPS)"| llm
+    score -->|"skor + gerekçe"| declog
+    summ -->|"özet + sürümler"| declog
+    declog --> web
+    declog --> portal
+    ik --> web
+    aday --> portal
+    audit -->|"grup agregaları"| monitor
+    declog -->|"seçilme oranları,<br/>geçersiz kılma"| monitor
+    monitor -->|"alarm / rapor"| uyum
+    portal -.->|"gönüllü beyan (ayrı ekran)"| audit
+    declog -.->|"sürüm ve soyağacı olayları"| catalog

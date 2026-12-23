@@ -1,0 +1,59 @@
+# Genişletilmiş veri sözleşmesi (8 ek alan) — gold.aday_yapilandirilmis_profil
+# Dersin genişletilmiş sözleşme çerçevesi: sahiplik, alan, KPI ilişkisi, kullanım amacı, erişim, soyağacı, kalite SLA, YZ kullanım durumu.
+sozlesme_surumu: "0.1"
+varlik: gold.aday_yapilandirilmis_profil
+aciklama: >
+  Başvurudan çıkarılmış, yasaklı öznitelikleri ayıklanmış, MDM ile standartlaştırılmış aday profili.
+  Uygunluk skorunun TEK girdi kaynağıdır.
+
+sahiplik:
+  veri_sahibi: "Aday Verisi Alan Sahibi (iş tarafı direktörü)"      # eşikleri ve amacı belirler (Veri Sahibi / A)
+  gozetmen: "Veri Gözetmeni"                          # sözlük ve kalite kurallarını işletir
+  emanetci: "Platform Mühendisliği"                   # depolama, yedek, erişim altyapısı
+  model_sahibi: "YZ Ürün Lideri"                      # YZ kullanımı için hesap veren
+alan_domain: "Aday Profili"
+kpi_iliskisi:
+  - "Mülakat davet oranı (işveren)"
+  - "Aday itiraz kabul oranı (kalite/adillik göstergesi)"
+  - "Eşleşme süresi"
+kullanim_amaci:
+  izinli:
+    - "İlana uygunluk skoru hesaplama (ölçüt kapsaması)"
+    - "Aday özetinin kanıt aralıklarının üretimi"
+  yasak:
+    - "Fotoğraf, yaş, cinsiyet, medeni durum, askerlik, uyruk, okul/şirket adı, ilçe, kariyer boşluğundan skor türetme"
+    - "İşveren kendi verisiyle birleştirme (v1)"
+    - "Pazarlama / profilleme"
+erisim_seviyesi:
+  siniflandirma: "Kişisel veri (takma adlı)"
+  roller:
+    skor_servisi: "oku"
+    isveren: "yalnızca kendi ilanına başvuranlar, ölçüt dökümü görünümü"
+    veri_bilimci: "maskeli / örneklenmiş görünüm, satır düzeyi kimlikle bağ yok"
+    risk_uyum: "denetim amaçlı oku"
+  abac_kosullari: ["ilan_sahibi == kullanici_kurumu", "amac == degerlendirme"]
+soyagaci:
+  kaynaklar: ["silver.cv_alanlar", "mdm.okul", "mdm.isveren", "mdm.meslek", "mdm.beceri"]
+  donusumler: ["yasakli_oznitelik_ayiklama v1.2", "mdm_standartlastirma v1.0", "deneyim_suresi_turetme v1.1"]
+  tuketiciler: ["gold.uygunluk_skoru", "gold.aday_ozeti"]
+  arac: "OpenLineage olayları -> OpenMetadata"
+kalite_sla:
+  tazelik: "başvuru + 15 dk"
+  metrikler:
+    - {ad: "parse_basari_orani", boyut: "bütünlük", esik: ">= 0.95", eylem: "alt eşikte ayrıştırıcı sürümü donar, Gözetmen kuyruğu", sahip: "Veri Gözetmeni"}
+    - {ad: "mdm_eslesme_orani", boyut: "tutarlılık", esik: ">= 0.90", eylem: "eşleşmeyen adlar gözden geçirme kuyruğuna", sahip: "Veri Gözetmeni"}
+    - {ad: "alan_dogruluk_orani(örneklem)", boyut: "doğruluk", esik: ">= 0.97", eylem: "ayrıştırıcıyı geri al", sahip: "Veri Sahibi"}
+yz_kullanim_durumu:
+  durum: "İZİNLİ — yüksek riskli YZ sistemi girdisi"
+  risk_sinifi: "AI Act Annex III 4(a)"
+  model_karti: "docs/model-karti (Yönetişim Dosyası Bölüm 8)"
+  gerekli_onaylar: ["Model Sahibi", "Risk ve Uyum", "Hukuk"]
+alanlar:
+  - {ad: aday_pseudo_id, tur: string, aciklama: "HMAC takma ad; ad/e-posta içermez", pii: dolayli}
+  - {ad: ilan_id, tur: string}
+  - {ad: deneyim_yil_toplam, tur: number, aciklama: "tarihlerden türetilir, ham tarih saklanmaz"}
+  - {ad: beceri_idleri, tur: "list<string>", aciklama: "MDM beceri taksonomisi kimlikleri"}
+  - {ad: sertifika_idleri, tur: "list<string>"}
+  - {ad: egitim_seviyesi, tur: enum, degerler: [lise, onlisans, lisans, yukseklisans, doktora]}
+  - {ad: yetiskin_bayragi, tur: boolean, aciklama: "doğum tarihi yerine yalnızca >=18 doğrulaması"}
+yasakli_alanlar_burada_yok: [fotograf, dogum_tarihi, yas, cinsiyet, medeni_durum, askerlik, uyruk, okul_adi, sirket_adi, ilce]
