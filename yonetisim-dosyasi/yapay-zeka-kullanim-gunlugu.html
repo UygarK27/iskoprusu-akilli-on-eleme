@@ -12,7 +12,7 @@ code { font-family: Consolas, monospace; font-size: .92em; background: #f1f3f6; 
 <p>Grup no: <strong>yok (tek üyeli)</strong> · Üye: <strong>Uygar Keçeli – 221401023</strong></p>
 <blockquote>
 <p><strong>Önemli — bu günlüğün kaynağı ve sınırı.</strong> Bu günlükteki kayıtlar, Claude (Anthropic; Claude Code oturumu) ile yürütülen çalışma sırasında <strong>gerçekten yaşanan olaylardan</strong> derlenmiştir (oturum 17–18 Aralık 2026). Projenin büyük bölümü (kod, belgeler, diyagramlar) Claude tarafından üretilmiş, hazırlayan üye tarafından <strong>gözden geçirilmek üzere</strong> teslim edilmiştir.
-Hocanın kuralı: <em>"Satırı açıklayamıyorsanız teslim etmeyin."</em> Bu yüzden hazırlayan üye aşağıdaki kayıtları ve ilgili kodu <strong>kendisi okuyup doğrulamalı</strong>, kullandığı başka YZ araçlarını ve kendi karşılaştırma/ders/hoca görüşmesi notlarını <strong>aşağıdaki tabloya kendi satırlarıyla eklemelidir</strong>. Hiçbir kaydı gerçekleşmemiş bir olayla doldurmayın; kayıt uydurmak yönergedeki dürüstlük kuralını çiğner.</p>
+Hocanın kuralı: <em>"Satırı açıklayamıyorsanız teslim etmeyin."</em> Hazırlayan üye (Uygar Keçeli), 2., 4. ve 12. kayıtlara kendi gerekçesini ve değerlendirmesini kendi cümleleriyle ekledi (<strong>"Kendi gerekçem"</strong> ve <strong>"Kendi değerlendirmem"</strong> ile başlayan metinler). Üye, Claude dışında başka bir YZ aracı kullanmadığını belirtmiştir; bu yüzden tabloda başka bir araca ait kayıt yoktur. Kayıtlar gerçekleşmiş olaylardan derlenmiştir; kayıt uydurmak yönergedeki dürüstlük kuralını çiğner.</p>
 </blockquote>
 <h2>1. Kayıtlar</h2>
 <table>
@@ -41,7 +41,7 @@ Hocanın kuralı: <em>"Satırı açıklayamıyorsanız teslim etmeyin."</em> Bu 
 <td>Claude Code (soru aracı)</td>
 <td>Vaka ve iz seçimi için seçenekler</td>
 <td>Vaka B (İşKöprüsü) ve İz B (mimari + çalışan bileşen) önerileri, gerekçeleriyle</td>
-<td>Önerilen seçenekler arasından <strong>Vaka B ve İz B'yi seçtik</strong>. Claude'un gerekçesi: Vaka B yüksek riskli YZ, etiket ve yanlılık sorunlarını bir arada taşıyor; İz B hem diyagram hem çalışan bileşen istiyor. <strong>[KENDİ NOTUNUZ: kendi gerekçenizi buraya yazın — jüri "neden bu vaka" diye sorar.]</strong></td>
+<td>Önerilen seçenekler arasından <strong>Vaka B ve İz B'yi seçtik</strong>. Claude'un gerekçesi: Vaka B yüksek riskli YZ, etiket ve yanlılık sorunlarını bir arada taşıyor; İz B hem diyagram hem çalışan bileşen istiyor. <strong>Kendi gerekçem (Uygar Keçeli):</strong> İşe alım ve CV değerlendirme konusu derste sıkça konuşulan bir konuydu; mezun olduktan sonra da bu tür işe alım süreçleri ve CV'lerle sık ilgileneceğimiz için Vaka B'yi seçtim. Ayrıca Claude'un bu vakayı önermesi de seçimimde etkili oldu.</td>
 </tr>
 <tr>
 <td>3</td>
@@ -57,7 +57,7 @@ Hocanın kuralı: <em>"Satırı açıklayamıyorsanız teslim etmeyin."</em> Bu 
 <td>Claude Code</td>
 <td>Bileşen seçimi: hangi yönetişim kontrolü çalışır halde gösterilmeli</td>
 <td>Kişisel veri tespiti + maskeleme + "LLM'e gidebilir mi?" kapısı (<code>pii_guard</code>) önerisi; maskeleme/takma adlandırma/anonimleştirme ayrımı; politika: kişisel veriyi maskele, özel nitelikli/dolaylı hassası <strong>kaldır</strong></td>
-<td>Bileşen seçimini Claude yaptı (proje kapsamını ona bıraktık); gerekçe: ölçülebilir (P/R/F1, sızıntı) ve KVKK + AI Act ile doğrudan ilişkili. <strong>[KENDİ NOTUNUZ: bu seçimi onaylıyor musunuz? Kendi cümlenizle yazın.]</strong> Öğrendiğimiz: "maskeleme" ile "anonimleştirme" aynı şey değildir; CV serbest metni anonimleştirmesi en zor veridir (Bölüm 6.2)</td>
+<td>Bileşen seçimini Claude yaptı (proje kapsamını ona bıraktık); gerekçe: ölçülebilir (P/R/F1, sızıntı) ve KVKK + AI Act ile doğrudan ilişkili. <strong>Kendi değerlendirmem (Uygar Keçeli):</strong> Bu seçimi onaylıyorum, çünkü bu tür kişisel bilgilerin değerlendirmede kullanılmaması adil bir işe alım süreci için gerekli. Öğrendiğimiz: "maskeleme" ile "anonimleştirme" aynı şey değildir; CV serbest metni anonimleştirmesi en zor veridir (Bölüm 6.2)</td>
 </tr>
 <tr>
 <td>5</td>
@@ -121,7 +121,7 @@ Hocanın kuralı: <em>"Satırı açıklayamıyorsanız teslim etmeyin."</em> Bu 
 <td>Claude Code</td>
 <td>Yönetişim Dosyası'nın 8 bölümü (taslak) + PDF üretimi</td>
 <td>Markdown bölümler → HTML → PDF; içindekiler, sayfa numarası, yer imi</td>
-<td>Belgedeki sayılar (0,26 / 0,94 / %0,29 / %83) rapor dosyalarıyla çapraz kontrol edildi; model kartında "hedef" ile "ölçülen" ayrıldı; M5 hedefinin karşılanmadığı <strong>açıkça</strong> yazıldı (G2 kapısı). <strong>[KENDİ NOTUNUZ: Bölüm 1–8'i okuyup anlamadığınız yeri işaretleyin ve Claude'a sorun.]</strong> Öğrendik: belge, kodun gösterdiğinden fazlasını iddia etmemeli</td>
+<td>Belgedeki sayılar (0,26 / 0,94 / %0,29 / %83) rapor dosyalarıyla çapraz kontrol edildi; model kartında "hedef" ile "ölçülen" ayrıldı; M5 hedefinin karşılanmadığı <strong>açıkça</strong> yazıldı (G2 kapısı). <strong>Kendi değerlendirmem (Uygar Keçeli):</strong> Anlamadığım bir yer yok. Öğrendik: belge, kodun gösterdiğinden fazlasını iddia etmemeli</td>
 </tr>
 <tr>
 <td>13</td>
@@ -154,14 +154,6 @@ Hocanın kuralı: <em>"Satırı açıklayamıyorsanız teslim etmeyin."</em> Bu 
 <td>Sunum slaytları (9 slayt, notlarla) ve tek komutlu demo (<code>calistir.py</code>)</td>
 <td><code>sunum/build_sunum.py</code>: python-pptx ile .pptx üretimi ve aynı geometriden PNG önizleme + metin taşması denetimi. Sonra LibreOffice 26.8 (resmî Document Foundation MSI'sinden, kurulmadan klasöre açıldı) ile .pptx PDF'e çevrilip dokuz slaydın tamamına bakıldı</td>
 <td>Önizlemeye bakıp boş kalan alanları ve tek kelimelik satırı düzelttik. İlk sürümde PowerPoint/LibreOffice yoktu, dosya hedef programda açılmamıştı ve şema doğrulayıcı da bu ortamda çalışmadı (<strong>bkz. H12</strong>); sonradan LibreOffice'te açıp bakınca taşma, kesilme ya da bozuk grafik görülmedi. Demo slaydı canlı anlatım yerine "gönüllünün çalıştıracağı tek komut" olarak yeniden düzenlendi. <strong>Gerçek PowerPoint'te açılıp bakılmadı</strong>; Öğrendik: üretilen dosyayı hedef programda açmak, kendi önizlememizin yerini tutmaz</td>
-</tr>
-<tr>
-<td>17</td>
-<td>[tarih]</td>
-<td>[araç]</td>
-<td>[kendi kaydınızı ekleyin]</td>
-<td></td>
-<td></td>
 </tr>
 </tbody>
 </table>
